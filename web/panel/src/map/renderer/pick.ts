@@ -83,11 +83,19 @@ export function picking(
 
     function select(handle?: number) {
         cancel();
+        const closing = handle === undefined && selected !== undefined;
         selected = handle;
         const source = map.getSource<GeoJSONSource>('selection');
         if (!source) return;
-        if (handle === undefined && map.getPadding().top) {
-            map.easeTo({ padding: { top: 0, right: 0, bottom: 0, left: 0 }, duration: 180 });
+        if (closing) {
+            const padding = { top: 0, right: 0, bottom: 0, left: 0 };
+            map.easeTo({ padding, duration: 180 });
+            // A gesture or Reset can interrupt this ease and inherit the drawer's padding.
+            if (map.getPadding().top)
+                map.once('moveend', () => {
+                    if (!signal.aborted && selected === undefined && map.getPadding().top)
+                        map.setPadding(padding);
+                });
         }
         const features =
             handle === undefined

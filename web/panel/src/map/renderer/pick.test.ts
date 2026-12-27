@@ -29,7 +29,8 @@ function fixture(zoom: number, layer = 'clusters', above = 0, scene: MapPin[] = 
     };
     const map = Object.assign(new Events(), {
         getZoom: () => zoom,
-        getPadding: () => ({ top: 0 }),
+        getPadding: vi.fn(() => ({ top: 0 })),
+        setPadding: vi.fn(),
         getSource: (id: string) => (id === 'selection' ? selection : cluster),
         isSourceLoaded: vi.fn(() => true),
         getContainer: () => ({ clientWidth: 390, clientHeight: 844 }),
@@ -92,6 +93,32 @@ it('offers every pin on one spot once groups break apart, page by page', () => {
     expect(show).toHaveBeenCalledExactlyOnceWith([0, 1, 2], { id: -1, count: 3, offset: 0 });
     page({ id: -1, count: 3, offset: 2 });
     expect(show).toHaveBeenLastCalledWith([2], { id: -1, count: 3, offset: 2 });
+});
+
+it('releases the pin drawer space even if a new camera move interrupts dismissal', () => {
+    const { map, select, reveal } = fixture(maxZoom, 'pins');
+    select(1);
+    reveal(1, 0, 358);
+    map.getPadding.mockReturnValue({ top: 36 });
+    select();
+    // An interrupted ease ends with the previous frame's padding. Other moves inherit it.
+    map.fire('moveend');
+    expect(map.setPadding).toHaveBeenCalledExactlyOnceWith({
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
+    });
+});
+
+it('cancels a reveal dismissed before the camera has drawn its first frame', () => {
+    const { map, select, reveal } = fixture(maxZoom, 'pins');
+    select(1);
+    reveal(1, 450, 0);
+    select();
+    expect(map.easeTo).toHaveBeenLastCalledWith(
+        expect.objectContaining({ padding: { top: 0, right: 0, bottom: 0, left: 0 } }),
+    );
 });
 
 it('redraws the selected marker when its Found changes', async () => {
@@ -266,6 +293,19 @@ it('serializes rapid Found toggles into one request at a time', async () => {
         { id: 2, addOrUpdateProperties: [{ key: 'found', value: true }, expect.anything()] },
     ]);
     expect(failed).not.toHaveBeenCalled();
+});
+
+it('keeps a filter arriving as the worker finishes its previous update', async () => {
+    const { cluster, replace } = fixture(maxZoom);
+    const marks = new Set<number>();
+    const previous = replace([0], marks);
+    await Promise.resolve();
+    await Promise.resolve();
+    await replace([2], marks);
+    await previous;
+    expect(cluster.setData).toHaveBeenLastCalledWith(
+        expect.objectContaining({ features: [expect.objectContaining({ id: 2 })] }),
+    );
 });
 
 it('resends everything after a failed sparse update', async () => {
