@@ -78,7 +78,7 @@ impl Look {
     pub fn open(paths: &Paths, legacy: &str, cx: &mut App) -> (Self, bool) {
         let mut file = Stored::<looks::Theme>::load(paths.theme());
         let moved = migrate(&mut file, legacy);
-        let theme = Rc::new(RefCell::new(Theme::open(file, chrono::Local::now().date_naive())));
+        let theme = Rc::new(RefCell::new(Theme::open(file, journal::local(chrono::Utc::now()).date_naive())));
         let text = serde_json::to_string(&theme.borrow().on_screen()).ok();
         let saver = theme.clone();
         look::open(cx, text.as_deref(), session().as_deref(), move |json, cx| changed(&saver, &json, cx));

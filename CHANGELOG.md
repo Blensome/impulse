@@ -9,6 +9,7 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 
 - Impulse no longer needs DXVK in a game's prefix to open beside it. The library can start from a linked installation outside your home folder.
 - If Proton exits with an error, the app menu launcher reports the exit code and saves it in `~/.local/share/impulse/launcher.log`. Run the Linux install command again to update the launcher.
+- Impulse starts when Wine does not know your time zone, such as Vancouver's in 2026. The log is in UTC then.
 
 ### Games
 

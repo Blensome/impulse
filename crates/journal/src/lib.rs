@@ -2,6 +2,7 @@
 //! records in memory for the log view, appends them to a file and mirrors them to stderr.
 //! Never log tokens, auth codes, request headers or bodies.
 
+mod clock;
 mod file;
 
 use std::{
@@ -15,7 +16,8 @@ use std::{
     },
 };
 
-use chrono::{DateTime, Local};
+use chrono::{DateTime, FixedOffset, Utc};
+pub use clock::local;
 use futures::channel::mpsc::{self, Receiver, Sender};
 pub use log::Level;
 use log::{LevelFilter, Log, Metadata};
@@ -65,7 +67,7 @@ const OURS: [&str; 29] = [
 pub struct Record {
     /// Grows by one per record; unique within a run.
     pub seq: u64,
-    pub time: DateTime<Local>,
+    pub time: DateTime<FixedOffset>,
     pub level: Level,
     /// The module that logged; the app's own without its crate name.
     pub source: String,
@@ -192,7 +194,7 @@ impl Log for Journal {
         if probe(target, &message) {
             return;
         }
-        let time = Local::now();
+        let time = local(Utc::now());
         let mut state = self.state.lock();
         let record = Arc::new(Record { seq: state.next_seq, time, level: record.level(), source: source.to_owned(), message });
         state.next_seq += 1;

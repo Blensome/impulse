@@ -170,7 +170,7 @@ pub fn played(secs: u64, cx: &App) -> SharedString {
 
 /// A Unix time's day in the local calendar.
 pub fn day(cx: &App, secs: u64) -> Option<SharedString> {
-    let day = chrono::DateTime::from_timestamp(secs.try_into().ok()?, 0)?.with_timezone(&chrono::Local);
+    let day = journal::local(chrono::DateTime::from_timestamp(secs.try_into().ok()?, 0)?);
     // The year as text: a number would take the language's thousands mark.
     let year = day.year().to_string();
     let args = [("day", Arg::Num(day.day().into())), ("month", Arg::Num(day.month().into())), ("year", Arg::Str(&year))];
