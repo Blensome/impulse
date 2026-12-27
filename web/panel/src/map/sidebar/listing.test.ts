@@ -307,6 +307,48 @@ it('reads the live view catalog, re-applies changed entries and never sends a wr
     side.unmount();
 });
 
+it('uses the latest tap on the scoped group and teleport filters while the PC still counts', async () => {
+    const { list, sent, publish } = fixture();
+    await publish(demoList({ type: 'scope', group: [0, 0] }));
+    const side = mount(Sidebar, { props: { list, dock: true } });
+    const group = side.get('[role="switch"]');
+    const teleport = side.get('[role="checkbox"]');
+    await group.trigger('click');
+    await teleport.trigger('click');
+    await group.trigger('click');
+    await teleport.trigger('click');
+    expect(sent).toEqual([
+        { type: 'group', category: 0, group: 0, shown: false },
+        { type: 'teleport_only', on: true },
+        { type: 'group', category: 0, group: 0, shown: true },
+        { type: 'teleport_only', on: false },
+    ]);
+    for (const change of sent) await publish(demoList(change));
+    expect(group.attributes('aria-checked')).toBe('true');
+    expect(teleport.attributes('aria-checked')).toBe('false');
+    side.unmount();
+});
+
+it('can undo a category or personal pin toggle before the PC answers', async () => {
+    const scene = island();
+    scene.pins[1]!.group = null;
+    scene.pins[1]!.mine = true;
+    const { list, sent } = fixture(scene);
+    const side = mount(Sidebar, { props: { list, dock: true } });
+    for (const label of ['Island', 'My pins']) {
+        const checkbox = side.get(`[aria-label="${label}"][role="checkbox"]`);
+        await checkbox.trigger('click');
+        await checkbox.trigger('click');
+    }
+    expect(sent).toEqual([
+        { type: 'category', category: 0, shown: false },
+        { type: 'category', category: 0, shown: true },
+        { type: 'pins', shown: false },
+        { type: 'pins', shown: true },
+    ]);
+    side.unmount();
+});
+
 it('carries layer switches between games but keeps style and search local', () => {
     demoWatch();
     demoWatch('game:bay');
