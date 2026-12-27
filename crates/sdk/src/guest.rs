@@ -115,10 +115,11 @@ pub fn log(message: &str) {
     host::log(message.as_bytes());
 }
 
-/// A Web Mercator point (degrees) on the unit square.
+/// Web Mercator from degrees, clipping polar latitudes to the edges of the tile pyramid.
 pub fn mercator(lat: f64, lng: f64) -> Point {
-    let lat = lat.to_radians();
-    Point { x: (lng + 180.) / 360., y: (1. - (lat.tan() + 1. / lat.cos()).ln() / std::f64::consts::PI) / 2. }
+    let lat = lat.clamp(-90., 90.).to_radians();
+    let y = (1. - lat.tan().asinh() / std::f64::consts::PI) / 2.;
+    Point { x: (lng + 180.) / 360., y: y.clamp(0., 1.) }
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -175,6 +176,18 @@ mod tests {
         assert!((middle.x - 0.5).abs() < 1e-12 && (middle.y - 0.5).abs() < 1e-12);
         let north_west = mercator(85.051_128_779_806_59, -180.);
         assert!(north_west.x.abs() < 1e-12 && north_west.y.abs() < 1e-9, "{north_west:?}");
+    }
+
+    #[test]
+    fn mercator_keeps_tile_bounds_inside_the_unit_square_up_to_the_poles() {
+        for latitude in [85.051_128_779_806_6, 86., 90.] {
+            let top = mercator(latitude, -180.);
+            let bottom = mercator(-latitude, 180.);
+            assert!((0. ..=1e-12).contains(&top.y), "{top:?}");
+            assert!((1. - 1e-12..=1.).contains(&bottom.y), "{bottom:?}");
+        }
+        let north = mercator(45., 90.);
+        assert!((north.x - 0.75).abs() < 1e-12 && (north.y - 0.359_725_036_915_205).abs() < 1e-12);
     }
 
     struct Maps;
