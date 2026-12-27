@@ -5,6 +5,10 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 
 ## [Unreleased]
 
+### Games
+
+- If a trainer works only when Impulse starts the game and the game is already running, a dialog asks you to close it first.
+
 ### Overlay
 
 - A panel of the overlay flies into its button when you close it, and back out when you open it.

@@ -56,6 +56,18 @@ impl Runs {
 enum Question {
     Launch { update: bool, conflict: bool },
     Elevate,
+    Restart,
+}
+
+impl Question {
+    fn title(self) -> Key {
+        match self {
+            Self::Launch { conflict: true, .. } => key::RUN_CONFLICT_TITLE,
+            Self::Launch { .. } => key::RUN_UNCONFIRMED_TITLE,
+            Self::Elevate => key::RUN_ELEVATE_TITLE,
+            Self::Restart => key::RUN_RESTART_TITLE,
+        }
+    }
 }
 
 pub struct Ask {
@@ -73,11 +85,15 @@ impl Ask {
             RunEvent::Starting if ask.is_open(cx) => ask.answer(false, window, cx),
             RunEvent::Failed if !ask.is_open(cx) => {
                 let runs = runs.read(cx);
-                if !runs.is_active()
-                    && let Some(failed) = runs.failures.last().filter(|failed| failed.error.kind == FailureKind::Elevation)
-                    && let Some(request) = runs.request(&failed.game, cx).filter(|r| r.stamp.trainer == failed.trainer)
-                {
-                    ask.open(Question::Elevate, request, key::RUN_ELEVATE_TITLE, window, cx);
+                let Some(failed) = runs.failures.last().filter(|_| !runs.is_active()) else { return };
+                let question = match failed.error.kind {
+                    FailureKind::Elevation => Question::Elevate,
+                    // Impulse ends with the game it was started for: nothing is left to launch it again.
+                    FailureKind::Restart if !runs.hosted.contains(&failed.game) => Question::Restart,
+                    _ => return,
+                };
+                if let Some(request) = runs.request(&failed.game, cx).filter(|r| r.stamp.trainer == failed.trainer) {
+                    ask.open(question, request, window, cx);
                 }
             }
             _ => {}
@@ -98,14 +114,13 @@ impl Ask {
             return self.runs.update(cx, |runs, cx| runs.launch(game, cx));
         }
         let Some(request) = runs.request(&game, cx) else { return };
-        let title = if conflict { key::RUN_CONFLICT_TITLE } else { key::RUN_UNCONFIRMED_TITLE };
-        self.open(Question::Launch { update, conflict }, request, title, window, cx);
+        self.open(Question::Launch { update, conflict }, request, window, cx);
     }
 
-    fn open(&mut self, question: Question, request: Request, title: Key, window: &mut Window, cx: &mut Context<Self>) {
+    fn open(&mut self, question: Question, request: Request, window: &mut Window, cx: &mut Context<Self>) {
         self.asking = Some((question, request));
         let closed = cx.weak_entity();
-        let dialog = titled(title, None, cx.entity(), cx).on_close(move |_, cx| {
+        let dialog = titled(question.title(), None, cx.entity(), cx).on_close(move |_, cx| {
             closed.update(cx, |_, cx| cx.emit(Closed)).ok();
         });
         self.dialog = show(dialog, window, cx);
@@ -116,19 +131,17 @@ impl Ask {
         let Some(handle) = self.dialog.as_ref().filter(|handle| handle.is_open(cx)) else { return };
         handle.close(window, cx);
         let Some((question, request)) = self.asking.as_ref().filter(|_| yes) else { return };
-        self.runs.update(cx, |runs, cx| {
-            if !request.holds(runs, cx) {
-                return;
-            }
-            match question {
-                Question::Launch { conflict, .. } => {
-                    if *conflict {
-                        runs.acknowledge();
-                    }
-                    runs.launch(request.game.clone(), cx);
+        self.runs.update(cx, |runs, cx| match question {
+            // Not `holds`: a fresh copy of the trainer may replace the sheet while the user closes the game.
+            Question::Restart => runs.launch(request.game.clone(), cx),
+            _ if !request.holds(runs, cx) => {}
+            Question::Launch { conflict, .. } => {
+                if *conflict {
+                    runs.acknowledge();
                 }
-                Question::Elevate => runs.restart_elevated(request.game.clone(), cx),
+                runs.launch(request.game.clone(), cx);
             }
+            Question::Elevate => runs.restart_elevated(request.game.clone(), cx),
         });
     }
 }
@@ -143,6 +156,7 @@ impl Render for Ask {
         };
         match self.asking.as_ref().map(|(question, _)| *question) {
             Some(Question::Elevate) => message(t(cx, key::RUN_ELEVATE_BODY), [cancel, yes("ask-elevate", key::RUN_ELEVATE_RESTART)], cx),
+            Some(Question::Restart) => message(t(cx, key::RUN_RESTART_BODY), [cancel, yes("ask-restart", key::RUN_LAUNCH)], cx),
             Some(Question::Launch { update, conflict: true }) => {
                 let mut body = t(cx, key::RUN_CONFLICT_BODY);
                 if update {
