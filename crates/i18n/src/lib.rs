@@ -82,7 +82,10 @@ impl Catalog {
             .into_iter()
             .map(|(name, files)| {
                 let source = |tag: &&str| {
-                    files.iter().find(|(file, _)| file.as_ref() == *tag).map(|(_, source)| bundle(tag, source.as_ref(), pseudo))
+                    files
+                        .iter()
+                        .find(|(file, _)| file.as_ref().eq_ignore_ascii_case(tag))
+                        .map(|(_, source)| bundle(tag, source.as_ref(), pseudo))
                 };
                 (name.to_owned(), tags.iter().filter_map(source).collect())
             })

@@ -1599,10 +1599,12 @@ tables-ce-closed = O Cheat Engine fechou
 tables-set-refused = A tabela pode não servir para esta versão do jogo
 tables-unreached = Ainda não alcançado: continue jogando e tente de novo
 tables-text-long = { $count ->
+    [0] No máximo 0 caracteres
     [one] No máximo 1 caractere
    *[other] No máximo { $count } caracteres
 }
 tables-bytes-long = { $count ->
+    [0] No máximo 0 bytes
     [one] No máximo 1 byte
    *[other] No máximo { $count } bytes
 }

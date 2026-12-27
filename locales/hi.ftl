@@ -1542,14 +1542,8 @@ tables-changed = फ़ाइल जाँचने के बाद से य�
 tables-ce-closed = Cheat Engine बंद हो गया
 tables-set-refused = हो सकता है यह टेबल इस गेम वर्शन के लिए न हो
 tables-unreached = अभी यहाँ तक नहीं पहुँचे: खेलते रहें और फिर कोशिश करें
-tables-text-long = { $count ->
-    [one] अधिकतम 1 अक्षर
-   *[other] अधिकतम { $count } अक्षर
-}
-tables-bytes-long = { $count ->
-    [one] अधिकतम 1 बाइट
-   *[other] अधिकतम { $count } बाइट
-}
+tables-text-long = अधिकतम { $count } अक्षर
+tables-bytes-long = अधिकतम { $count } बाइट
 tables-bytes-bad = हेक्स बाइट्स, जैसे 90 90 ??
 tables-ungrouped = सामान्य
 tables-freeze = फ़्रीज़

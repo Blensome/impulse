@@ -942,21 +942,21 @@ map-pack-replaced = Remplacés par ses copies
 map-pack-files = Fichiers
 map-pack-in-group = { $category } / { $group }
 map-pack-groups-pins = { $groups ->
-    [one] 1 groupe
+    [one] { $groups } groupe
    *[other] { $groups } groupes
 } · { $pins ->
-    [one] 1 repère
+    [one] { $pins } repère
    *[other] { $pins } repères
 }
 map-pack-pins = { $count ->
-    [one] 1 repère
+    [one] { $count } repère
    *[other] { $count } repères
 }
 map-pack-files-count = { $icons ->
-    [one] 1 icône
+    [one] { $icons } icône
    *[other] { $icons } icônes
 } · { $media ->
-    [one] 1 fichier média
+    [one] { $media } fichier média
    *[other] { $media } fichiers média
 }
 map-with-key = { $name } ({ $key })
@@ -1580,7 +1580,7 @@ tables-get-unfinished = l'installateur de Cheat Engine ne s'est pas terminé
 tables-not-a-table = ce n'est pas une table Cheat Engine
 tables-step-checked = Fichier vérifié
 tables-step-checked-detail = { $count ->
-    [one] une table Cheat Engine, 1 entrée
+    [one] une table Cheat Engine, { $count } entrée
    *[other] une table Cheat Engine, { $count } entrées
 }
 tables-step-copying = Copie de Cheat Engine pour Impulse
@@ -1593,11 +1593,11 @@ tables-ce-closed = Cheat Engine s'est fermé
 tables-set-refused = La table ne correspond peut-être pas à cette version du jeu
 tables-unreached = Pas encore atteint : continuez à jouer et réessayez
 tables-text-long = { $count ->
-    [one] 1 caractère maximum
+    [one] { $count } caractère maximum
    *[other] { $count } caractères maximum
 }
 tables-bytes-long = { $count ->
-    [one] 1 octet maximum
+    [one] { $count } octet maximum
    *[other] { $count } octets maximum
 }
 tables-bytes-bad = Octets hex, comme 90 90 ??
