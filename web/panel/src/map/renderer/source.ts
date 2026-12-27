@@ -66,7 +66,10 @@ export function pinSource(
         if (loading) return;
         loading = true;
         try {
-            await send();
+            const source = map.getSource<GeoJSONSource>('places')!;
+            // Check the queue and release loading in the same turn, so a new filter cannot fall between them.
+            while (!signal.aborted && (clustering !== undefined || full || dirty.size))
+                await worker(send(source), signal);
         } catch {
             if (!signal.aborted) {
                 full = true;
@@ -78,24 +81,21 @@ export function pinSource(
     }
 
     // The worker installs a new cluster index before the renderer replaces its old tiles.
-    async function send() {
-        const source = map.getSource<GeoJSONSource>('places')!;
-        while (!signal.aborted && (clustering !== undefined || full || dirty.size)) {
-            if (clustering !== undefined) {
-                const cluster = clustering;
-                clustering = undefined;
-                await worker(source.setClusterOptions({ cluster }), signal);
-            } else if (full) {
-                full = false;
-                dirty.clear();
-                sent = places(pins, handles, found);
-                await worker(source.setData(sent), signal);
-            } else {
-                const diff = remarked(pins, dirty, found);
-                dirty.clear();
-                await worker(source.updateData(diff), signal);
-            }
+    function send(source: GeoJSONSource) {
+        if (clustering !== undefined) {
+            const cluster = clustering;
+            clustering = undefined;
+            return source.setClusterOptions({ cluster });
         }
+        if (full) {
+            full = false;
+            dirty.clear();
+            sent = places(pins, handles, found);
+            return source.setData(sent);
+        }
+        const diff = remarked(pins, dirty, found);
+        dirty.clear();
+        return source.updateData(diff);
     }
 
     const draw = map.on('render', () => {

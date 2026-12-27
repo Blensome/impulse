@@ -27,6 +27,19 @@ say() {
     echo "impulse-proton: $*" >&2
     command -v notify-send >/dev/null && notify-send -a Impulse Impulse "$*" 2>/dev/null || true
 }
+# Wine's loader can fail before Impulse opens its own log. Keep just the failure, never the command or environment.
+failed() {
+    message="Impulse exited with status $1 ($2)"
+    hint="Run WINEDEBUG=-all,err+module,err+steam ~/.local/bin/impulse-proton attach in a terminal for details."
+    # A second Steam runtime cannot add a mount to an already running Wine server.
+    case "$2:$impulse" in
+        "game session:$HOME/"*) ;;
+        "game session:"*) hint="Check that the game's Steam runtime can see Impulse outside your home folder. $hint" ;;
+    esac
+    printf '%s %s\n%s\n' "$(date -Iseconds)" "$message" "$hint" > "$data/launcher.log" || true
+    say "$message. $hint"
+    exit "$1"
+}
 # A temporary file of this run: an unfinished download is never in place.
 fetch() { curl -fL --progress-bar -o "$2.$$.part" "$1" && mv "$2.$$.part" "$2"; }
 # Impulse.exe out of the release's zip, with the first tool there is.
@@ -203,7 +216,11 @@ library() (
     mkdir -p "$STEAM_COMPAT_DATA_PATH"
     # Held while the library is open: a second Impulse shows its window and is gone. The wait is for a check of the lock below.
     exec 9> "$lock"
-    flock -w 1 9 || { launcher="$launcher runinprefix"; in_prefix "$impulse" >&2; exit 0; }
+    if ! flock -w 1 9; then
+        launcher="$launcher runinprefix"
+        in_prefix "$impulse" >&2 || failed "$?" "show library"
+        exit 0
+    fi
     launcher="$launcher run"
     [ -L "$appdata/Local/Impulse" ] || {
         say "getting ready, it takes a minute the first time"
@@ -211,9 +228,14 @@ library() (
         prepare >&2 9>&- || { say "setting the prefix up failed: open Impulse again"; exit 1; }
     }
     rm -f "$launch"
-    in_prefix "$impulse" --library >&2 9>&- || true
+    status=0
+    in_prefix "$impulse" --library >&2 9>&- || status=$?
     exec 9>&-
-    [ -f "$launch" ] || exit 0
+    # A game launched there starts even if Impulse ended badly after it.
+    if [ ! -f "$launch" ]; then
+        [ "$status" = 0 ] || failed "$status" "library"
+        exit 0
+    fi
     { read -r store; read -r id; } < "$launch"
     rm -f "$launch"
     app=${store#steam:}
@@ -237,6 +259,9 @@ library() (
 
 attach() {
     [ -f "$impulse" ] || { say "$impulse is missing: run the installer again"; exit 1; }
+    # Steam Linux Runtime shares the working directory. A linked installation or IMPULSE_EXE may be outside home.
+    impulse=$(realpath -- "$impulse")
+    cd "$(dirname "$impulse")"
     game=$(running)
     set --
     if [ -z "$game" ]; then
@@ -246,8 +271,14 @@ attach() {
         set -- --beside "${launched#* }"
     fi
     proton=$(tr '\0' '\n' < "$game/cmdline" | sed -n '2s|/proton$||p')
+    prefix=$(told "$game" STEAM_COMPAT_DATA_PATH)
+    if [ -z "$proton" ] || [ -z "$prefix" ]; then
+        say "Could not read the game's Proton prefix. Open Impulse again once the game is running."
+        exit 1
+    fi
+    export STEAM_COMPAT_DATA_PATH="$prefix"
     # What Steam told the game: its prefix, its libraries. Its screen too where we have none, as in Gaming Mode.
-    names="STEAM_COMPAT_DATA_PATH STEAM_COMPAT_CLIENT_INSTALL_PATH STEAM_COMPAT_INSTALL_PATH STEAM_COMPAT_LIBRARY_PATHS"
+    names="STEAM_COMPAT_CLIENT_INSTALL_PATH STEAM_COMPAT_INSTALL_PATH STEAM_COMPAT_LIBRARY_PATHS"
     names="$names STEAM_COMPAT_MOUNTS STEAM_COMPAT_TOOL_PATHS SteamAppId SteamGameId"
     [ -n "${DISPLAY:-}" ] || names="$names DISPLAY"
     for name in $names; do
@@ -256,18 +287,21 @@ attach() {
     done
     slr=$(runtime "$proton") || exit 1
     launcher="${slr:+$(quote "$slr") --verb=run -- }$(quote "$proton/proton") runinprefix"
-    # `runinprefix` leaves DXVK out, and without it there is no overlay.
-    export WINEDLLOVERRIDES="d3d11,dxgi=n"
+    # Prefer DXVK under runinprefix. WineD3D prefixes have only Wine's built-ins, so native-only fails before main.
+    export WINEDLLOVERRIDES="d3d11,dxgi=n,b${WINEDLLOVERRIDES:+;$WINEDLLOVERRIDES}"
     appdata="$STEAM_COMPAT_DATA_PATH/pfx/drive_c/users/steamuser/AppData"
     [ -L "$appdata/Local/Impulse" ] || prepare || say "setting the prefix up failed, tried again at the next start"
     in_prefix "$impulse" "$@" &
     ours=$!
     # Proton waits for every program in the prefix: with Impulse open Steam shows the game as running, and the next start waits.
     # So Impulse goes with the game, a moment after it: it writes down what the run left.
-    while kill -0 "$ours" 2>/dev/null; do
+    while sleep 3 && kill -0 "$ours" 2>/dev/null; do
+        playing "$game" && continue
         sleep 3
-        playing "$game" || { sleep 3; playing "$game" || { leave "$ours"; break; }; }
+        kill -0 "$ours" 2>/dev/null || break
+        playing "$game" || { leave "$ours"; return; }
     done
+    wait "$ours" || failed "$?" "game session"
 }
 
 # As its menu's Quit: it saves what it holds and puts a downloaded update in place. Only one that does not is killed.

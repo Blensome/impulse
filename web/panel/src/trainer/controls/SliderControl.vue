@@ -17,23 +17,25 @@ const emit = defineEmits<{ set: [value: number] }>();
 
 const t = useT();
 const tag = useLanguage();
-const { shown, show } = useDraft(() => props.value);
+const { shown, show, release } = useDraft(() => props.value);
 
-// The server coalesces a burst of sets, so every move goes out; the drag holds its draft until it ends.
+// Reka commits before a keyboard update and skips the commit if a drag returns to its start.
+// Only the model sends changes. Pointer capture determines how long a drag holds its draft.
+let dragging = false;
+function finishDrag(): void {
+    dragging = false;
+    release();
+}
 const moving = computed({
     get: () => shown.value ?? props.control.min,
     set: (next: number) => {
-        show(next, true);
+        if (props.disabled) return;
+        show(next, dragging);
         emit('set', next);
     },
 });
-// The app settles a typed value as precise as the step; a drag the run outlived ends without a set.
-// A value the control already shows (the game's report, or the drag's last move) is not sent again.
-function end(next: number | undefined): void {
-    if (next === undefined) return;
-    const same = next === shown.value;
-    show(next);
-    if (!same && !props.disabled) emit('set', next);
+function typed(next: number | undefined): void {
+    if (next !== undefined && next !== shown.value) moving.value = next;
 }
 </script>
 
@@ -49,7 +51,10 @@ function end(next: number | undefined): void {
             :aria-label="name"
             :disabled
             class="flex-1"
-            @value-commit="(values: number[]) => end(values[0])" />
+            @pointerdown.capture="dragging = true"
+            @pointerup="finishDrag"
+            @pointercancel="finishDrag"
+            @lostpointercapture="finishDrag" />
         <TwNumberField
             :model-value="moving"
             compact
@@ -60,6 +65,6 @@ function end(next: number | undefined): void {
             :aria-label="t('panel-control-value', { name })"
             :locale="tag"
             :disabled
-            @update:model-value="end" />
+            @update:model-value="typed" />
     </div>
 </template>

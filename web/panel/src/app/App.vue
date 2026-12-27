@@ -60,6 +60,10 @@ const online = computed(() => isOnline(state));
 // A link the page had and lost: the mods wait for it, the page keeps what it showed.
 const lost = computed(() => state.hello !== null && state.link !== 'open');
 const wide = useWide();
+// A rotation replaces the drawer with the sidebar. Returning to the phone layout must not reopen it.
+watch(wide, (on) => {
+    if (on && library.value) library.value = false;
+});
 // The library stands beside the trainer once the app has spoken.
 const sidebar = computed(() => wide.value && (!blocked.value || blocked.value === 'pick'));
 const reload = () => location.reload();

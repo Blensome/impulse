@@ -23,6 +23,15 @@ fn a_message_falls_back_to_english_then_to_its_key() {
 }
 
 #[test]
+fn plugin_catalog_tags_are_case_insensitive() {
+    let files = [("pt-br", "title = Opções\n"), ("EN", "title = Options\nclose = Close\n")];
+    let catalog = Catalog::new(find("pt-BR"), false, [], &[], [("plugin", &files[..])]);
+    assert_eq!(catalog.text("plugin", "title", &[]), "Opções");
+    assert_eq!(catalog.text("plugin", "close", &[]), "Close");
+    assert_eq!(catalog.english("plugin", "title").as_deref(), Some("Options"));
+}
+
+#[test]
 fn a_message_that_cannot_format_falls_back_to_english_then_to_its_key() {
     const LEVEL: &[(&str, &str)] = &[("en", "level = Level { $name }\n"), ("xx", "level = Stufe { $name }\n")];
     let catalog = Catalog::new(xx(), false, [], &[], [("plugin", LEVEL)]);
@@ -77,6 +86,45 @@ fn french_plurals_count_zero_as_one() {
     let catalog = Catalog::new(find("fr"), false, [], &[], [("plugin", MODS)]);
     assert_eq!(catalog.text("plugin", "mods", &[("count", Arg::Num(0.))]), "0 mod");
     assert_eq!(catalog.text("plugin", "mods", &[("count", Arg::Num(2.))]), "2 mods");
+}
+
+#[test]
+fn french_pack_counts_show_zero_even_in_the_singular() {
+    let catalog = Catalog::new(find("fr"), false, ["app"], &[], PLUGINS_NONE);
+    let files = |icons, media| catalog.text("app", "map-pack-files-count", &[("icons", Arg::Num(icons)), ("media", Arg::Num(media))]);
+    assert_eq!(files(1., 0.), "1 icône · 0 fichier média");
+    assert_eq!(files(0., 2.), "0 icône · 2 fichiers média");
+    assert_eq!(catalog.text("app", "map-pack-groups-pins", &[("groups", Arg::Num(1.)), ("pins", Arg::Num(0.))]), "1 groupe · 0 repère");
+    assert_eq!(catalog.text("app", "map-pack-pins", &[("count", Arg::Num(0.))]), "0 repère");
+}
+
+#[test]
+fn zero_table_entries_and_zero_size_limits_keep_their_count() {
+    for tag in ["fr", "hi", "pt-BR"] {
+        let catalog = Catalog::new(find(tag), false, ["tables"], &[], PLUGINS_NONE);
+        for key in ["tables-step-checked-detail", "tables-text-long", "tables-bytes-long"] {
+            let text = catalog.text("tables", key, &[("count", Arg::Num(0.))]);
+            assert!(text.contains('0'), "{tag} {key}: {text}");
+        }
+    }
+}
+
+#[test]
+fn russian_singulars_keep_the_actual_count() {
+    let catalog = Catalog::new(find("ru"), false, ["app"], &[], PLUGINS_NONE);
+    let args = [("count", Arg::Num(21.)), ("games", Arg::Str("A, B, …")), ("name", Arg::Str("Example"))];
+    for key in [
+        "import-hotkeys",
+        "import-serves",
+        "sources-table-delete-serves",
+        "cheats-clashes",
+        "cheats-refused",
+        "panel-sheet-refused",
+        "tables-lua-about",
+    ] {
+        let text = catalog.text("app", key, &args);
+        assert!(text.contains("21"), "{key}: {text}");
+    }
 }
 
 #[test]

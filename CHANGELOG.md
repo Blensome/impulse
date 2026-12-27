@@ -5,6 +5,11 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 
 ## [Unreleased]
 
+### Linux
+
+- Impulse no longer needs DXVK in a game's prefix to open beside it. The library can start from a linked installation outside your home folder.
+- If Proton exits with an error, the app menu launcher reports the exit code and saves it in `~/.local/share/impulse/launcher.log`. Run the Linux install command again to update the launcher.
+
 ### Games
 
 - If a trainer works only when Impulse starts the game and the game is already running, a dialog asks you to close it first.
@@ -12,6 +17,18 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 ### Overlay
 
 - A panel of the overlay flies into its button when you close it, and back out when you open it.
+
+### Appearance
+
+- Light mode works with the default theme. The page used to stay black under dark text. The Ground slider moves its page too.
+
+### Remote panel
+
+- Map filters follow quick taps, and a slider no longer jumps back or sends a value twice.
+
+### Languages
+
+- French, Hindi and Russian show the right number where they wrote 1 for 0 or 21.
 
 ## [0.16.0] - 2026-12-26
 

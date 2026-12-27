@@ -3,6 +3,7 @@ import type { MapCommand, MapGroup, MapList, MapLook, MapPin } from '@/api';
 import { bits, type ReadyMap } from '@/session/map';
 
 export type Category = number | 'mine' | 'packs';
+type Switch = keyof MapLook | 'teleport_only' | 'group';
 type Group = MapGroup & { index: number; at: [number, number] };
 type Header = { category: Category; name: string; checked: boolean | 'mixed'; count: string };
 type Row = { key: string } & (Header | { pair: Group[] } | { pin: number });
@@ -37,13 +38,13 @@ function section(
         if (manage || count) cells.push(group);
     }
     const checked = shown === items.length || (shown ? 'mixed' : false);
-    const header: Row = {
+    const header = {
         key: `c${category}`,
         category,
         name,
         count: tally([done, total]),
         checked,
-    };
+    } satisfies Row;
     return { header, cells };
 }
 
@@ -52,18 +53,36 @@ export function listing(data: () => ReadyMap, dispatch: (command: MapCommand) =>
     const { scene } = data();
     const current = computed(() => data().list);
     // A second tap can precede the PC's reply, even across a drawer reopen.
-    const pending = reactive(new Map<keyof MapLook, boolean>());
+    const pending = reactive(new Map<Switch | 'pins' | number, boolean>());
     function send(change: MapCommand) {
         if (change.type === 'view') pending.clear();
+        if (change.type === 'category') pending.set(change.category, change.shown);
+        if (change.type === 'pins') pending.set('pins', change.shown);
+        if (change.type === 'show_only') pending.set('group', true);
         dispatch(change);
     }
-    watch(current, ({ look }) => {
-        for (const [key, on] of pending) if (look[key] === on) pending.delete(key);
+    function confirmed(type: Switch | 'pins') {
+        if (type === 'group') return !!scope.value && !hidden.value.has(scope.value.index);
+        if (type === 'teleport_only' || type === 'pins') return current.value[type];
+        return current.value.look[type];
+    }
+    watch(current, () => {
+        for (const [key, on] of pending) {
+            const checked =
+                typeof key === 'number' ? sections.value[key]?.header.checked : confirmed(key);
+            if (checked === on) pending.delete(key);
+        }
     });
-    function layer(type: keyof MapLook) {
+    function toggle(type: Switch) {
         return computed({
-            get: () => pending.get(type) ?? current.value.look[type],
+            get: () => pending.get(type) ?? confirmed(type),
             set(on: boolean) {
+                if (type === 'group') {
+                    if (!scope.value) return;
+                    const [category, group] = scope.value.at;
+                    pending.set(type, on);
+                    return send({ type, category, group, shown: on });
+                }
                 pending.set(type, on);
                 send({ type, on });
             },
@@ -109,7 +128,7 @@ export function listing(data: () => ReadyMap, dispatch: (command: MapCommand) =>
     );
     const hasLoose = scene.pins.some((pin) => !pin.group);
     const hasMine = hasLoose && scene.pins.some((pin) => !pin.group && pin.mine);
-    const pins = computed(() => current.value.pins);
+    const pins = computed(() => pending.get('pins') ?? current.value.pins);
     const loose = computed(() => {
         const rows: Record<'mine' | 'packs', Row[]> = { mine: [], packs: [] };
         if (hasLoose)
@@ -135,7 +154,8 @@ export function listing(data: () => ReadyMap, dispatch: (command: MapCommand) =>
         }
         for (const { header, cells } of sections.value) {
             if (!cells.length) continue;
-            rows.push(header);
+            const checked = pending.get(header.category);
+            rows.push(checked === undefined ? header : { ...header, checked });
             if (folded.has(header.category)) continue;
             for (let i = 0; i < cells.length; i += 2) {
                 const pair = cells.slice(i, i + 2);
@@ -166,6 +186,9 @@ export function listing(data: () => ReadyMap, dispatch: (command: MapCommand) =>
         group.value = { y: 0 };
     });
     watch(scope, () => {
+        // A group's scope replaces the category controls and vice versa.
+        for (const key of pending.keys())
+            if (typeof key === 'number' || key === 'group') pending.delete(key);
         group.value = { y: 0 };
     });
     return {
@@ -185,9 +208,11 @@ export function listing(data: () => ReadyMap, dispatch: (command: MapCommand) =>
         filter,
         scroll,
         scope,
-        labels: layer('labels'),
-        regions: layer('regions'),
-        clusters: layer('clusters'),
+        onMap: toggle('group'),
+        teleportOnly: toggle('teleport_only'),
+        labels: toggle('labels'),
+        regions: toggle('regions'),
+        clusters: toggle('clusters'),
         send,
     };
 }
