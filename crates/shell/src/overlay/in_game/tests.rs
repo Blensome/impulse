@@ -14,13 +14,13 @@ impl Layers for Draws {
 }
 
 impl InGame {
-    /// A canvas came or went, without a game.
+    /// A canvas came, or the game went to another GPU, without a game.
     pub(in crate::overlay) fn stand_in(&mut self, canvas: Option<(Rc<dyn Layers>, (u32, u32))>, cx: &mut Context<Self>) {
-        let (layers, size) = canvas.unzip();
-        let veil = |layers| Rc::new(Veil { layers: Rc::downgrade(layers), shots: Cell::new(0), mirrors: RefCell::default() });
-        (self.veil, self.ready) = (layers.as_ref().map(veil), layers.is_some());
-        (self.layers, self.size) = (layers, size);
-        cx.emit(if self.ready { InGameEvent::Canvas(CanvasEvent::Ready) } else { InGameEvent::Gone });
+        let Some((layers, size)) = canvas else { return self.canvas_event(self.generation, CanvasEvent::OtherGpu, cx) };
+        let veil = Veil { layers: Rc::downgrade(&layers), shots: Cell::new(0), mirrors: RefCell::default() };
+        (self.veil, self.ready) = (Some(Rc::new(veil)), true);
+        (self.layers, self.size) = (Some(layers), Some(size));
+        cx.emit(InGameEvent::Canvas(CanvasEvent::Ready));
     }
 }
 
@@ -31,7 +31,7 @@ fn only_current_frames_return_after_the_last_shot_and_acknowledge_once() {
     let veil = Rc::new(Veil { layers: Rc::downgrade(&layers), shots: Cell::new(2), mirrors: RefCell::default() });
     let shots = [Veiled(veil.clone()), Veiled(veil.clone())];
     let old = Mirrored::new(&veil, GLANCE_LAYER, (0, 0), || panic!("retired mirror"));
-    let texture = Texture { handle: 1, width: 320, height: 288, adapter: 1, ready: None };
+    let texture = Texture { handle: 1, width: 320, height: 288, ready: None };
     old.last.set(Some(texture));
     let note = Mirrored::new(&veil, TOASTS_LAYER, (12, 34), || panic!("expired toast"));
     note.last.set(Some(texture));

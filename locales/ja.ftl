@@ -941,6 +941,7 @@ overlay-dll-updated = オーバーレイ更新済み
 overlay-dll-note = ウイルス対策が確認を求める場合あり
 overlay-unavailable = ゲーム内オーバーレイを利用できません
 overlay-unavailable-body = このゲームではProton環境下のゲーム内オーバーレイが利用できないようです。代わりに、スマートフォンまたはSteamオーバーレイのブラウザ（Shift+Tab）からリモート操作パネルをご利用ください。
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = このゲームのオーバーレイを無効にする
 overlay-unavailable-ok = OK
 overlay-hotkey = ホットキー

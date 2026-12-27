@@ -1049,6 +1049,7 @@ overlay-dll-updated = Overlay atualizado
 overlay-dll-note = O antivírus pode alertar
 overlay-unavailable = Overlay no jogo indisponível
 overlay-unavailable-body = Parece que o overlay no jogo não funciona neste jogo pelo Proton. Use o painel remoto no celular ou no navegador do overlay da Steam (Shift+Tab).
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = Desativar overlay neste jogo
 overlay-unavailable-ok = OK
 overlay-hotkey = Atalho

@@ -184,6 +184,8 @@ async fn routes(paths: Paths, cx: &mut AsyncApp) -> Result<()> {
     ensure!((rect.x, rect.y, rect.width, rect.height) == (note.left, note.top, note.width, note.height), "elsewhere in the game");
 
     in_game.update(cx, |in_game, cx| in_game.stand_in(None, cx));
+    let left = in_game.update(cx, |in_game, _| (in_game.size(), in_game.take_other_gpu(), in_game.take_other_gpu()));
+    ensure!(left == (None, true, false), "the other GPU is not told once: {left:?}");
     until("the note is over it again", cx, |cx| first(cx) && shows(cx)).await?;
     let window = cx.update(|cx| over(cx)).context("no window over the game")?;
 

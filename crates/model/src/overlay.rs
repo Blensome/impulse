@@ -56,6 +56,8 @@ pub enum Cursor {
 pub enum CanvasEvent {
     /// The overlay in the game answered: layers show from now on. Its size follows once known.
     Ready,
+    /// The game draws on another GPU than the app: no layer ever shows.
+    OtherGpu,
     /// The game's frame as the overlay draws in it, in the game's pixels: a layer placed by it moves.
     Resized { width: u32, height: u32 },
     /// A Win32 input message to an interactive layer as the game got it, its point relative to the layer's rect.
@@ -78,8 +80,6 @@ pub struct Texture {
     pub handle: usize,
     pub width: u32,
     pub height: u32,
-    /// The PCI device id of the adapter it lives on: only a game on the same one can open it.
-    pub adapter: u32,
     /// `None`: complete already, or the system has no fences.
     pub ready: Option<Fence>,
 }

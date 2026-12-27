@@ -952,6 +952,7 @@ overlay-dll-updated = 오버레이 업데이트 완료
 overlay-dll-note = 백신에서 확인을 요청할 수 있습니다
 overlay-unavailable = 인게임 오버레이를 사용할 수 없습니다
 overlay-unavailable-body = Proton 환경의 이 게임에서는 인게임 오버레이를 사용할 수 없는 것 같습니다. 대신 휴대폰의 원격 패널이나 Steam 오버레이 브라우저(Shift+Tab)를 사용하세요.
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = 이 게임에서 오버레이 비활성화
 overlay-unavailable-ok = 확인
 overlay-hotkey = 단축키

@@ -49,6 +49,7 @@ pub const OVERLAY_DLL_UPDATED: Key = Key("overlay-dll-updated");
 pub const OVERLAY_DLL_NOTE: Key = Key("overlay-dll-note");
 pub const OVERLAY_UNAVAILABLE: Key = Key("overlay-unavailable");
 pub const OVERLAY_UNAVAILABLE_BODY: Key = Key("overlay-unavailable-body");
+pub const OVERLAY_OTHER_GPU: Key = Key("overlay-other-gpu");
 pub const OVERLAY_UNAVAILABLE_OFF: Key = Key("overlay-unavailable-off");
 pub const OVERLAY_UNAVAILABLE_OK: Key = Key("overlay-unavailable-ok");
 pub const OVERLAY_HOTKEY: Key = Key("overlay-hotkey");

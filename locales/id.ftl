@@ -952,6 +952,7 @@ overlay-dll-updated = Overlay diperbarui
 overlay-dll-note = Antivirus mungkin meminta izin
 overlay-unavailable = Overlay dalam game tidak tersedia
 overlay-unavailable-body = Overlay dalam game tidak tersedia untuk game ini di bawah Proton. Gunakan panel remote sebagai gantinya: di ponsel Anda, atau di browser overlay Steam (Shift+Tab).
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = Nonaktifkan overlay untuk game ini
 overlay-unavailable-ok = OK
 overlay-hotkey = Hotkey

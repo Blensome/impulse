@@ -1064,6 +1064,7 @@ overlay-dll-updated = Оверлей обновлён
 overlay-dll-note = Антивирус может предупредить
 overlay-unavailable = Внутриигровой оверлей недоступен
 overlay-unavailable-body = Похоже, внутриигровой оверлей недоступен для этой игры под Proton. Используйте пульт: на телефоне или в браузере оверлея Steam (Shift+Tab).
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = Выключить оверлей для этой игры
 overlay-unavailable-ok = OK
 overlay-hotkey = Хоткей

@@ -34,13 +34,31 @@ pub fn inside(pid: u32, dll: &str, load: impl FnOnce() -> Result<()> + Send + 's
     Ok(Canvas { layers: Box::new(Shown { overlay, layers: RefCell::default() }), events: seen.boxed() })
 }
 
+/// The first GPU, which GPUI draws on.
+const OURS: u64 = 0;
+
+/// Of the GPU with this LUID, for the log.
+fn name(luid: u64) -> String {
+    // SAFETY: a plain query.
+    let desc = overlay_gpu::adapter(luid).and_then(|gpu| Ok(unsafe { gpu.GetDesc() }?));
+    desc.map_or_else(|_| "an unknown GPU".into(), |desc| String::from_utf16_lossy(&desc.Description).trim_end_matches('\0').to_owned())
+}
+
 /// Its own end ends `events`; one before the DLL loaded is the `answer`.
 fn teller(pid: u32, events: UnboundedSender<CanvasEvent>, answer: Sender<Result<()>>) -> impl FnMut(Event) + Send + 'static {
-    let (started, mut ready) = (Instant::now(), false);
+    let (started, mut ready, mut gpu) = (Instant::now(), false, 0);
     move |event| {
         let tell = |event| drop(events.unbounded_send(event));
         match event {
-            Event::Frame { size: (width, height), .. } => {
+            Event::Frame { size: (width, height), adapter } => {
+                if mem::replace(&mut gpu, adapter) != adapter {
+                    let ours = overlay_gpu::adapter(OURS).and_then(|gpu| overlay_gpu::id_of(&gpu));
+                    if ours.is_ok_and(|ours| ours != adapter) {
+                        log::warn!("overlay: the game in process {pid} draws on {}, Impulse on {}", name(adapter), name(OURS));
+                        return tell(CanvasEvent::OtherGpu);
+                    }
+                    log::info!("overlay: the game in process {pid} draws on {}, as Impulse does", name(adapter));
+                }
                 if !mem::replace(&mut ready, true) {
                     log::debug!("overlay: ours in process {pid} is ready in {} ms", started.elapsed().as_millis());
                     tell(CanvasEvent::Ready);
@@ -115,4 +133,19 @@ fn shape(cursor: Cursor) -> overlay_sdk::Cursor {
         Cursor::ResizeRising => Shape::ResizeRising,
         Cursor::NotAllowed => Shape::NotAllowed,
     }
+}
+
+#[cfg(test)]
+#[test]
+fn a_game_on_another_gpu_never_gets_ready() {
+    let ours = overlay_gpu::adapter(OURS).and_then(|gpu| overlay_gpu::id_of(&gpu)).expect("a GPU");
+    let heard = |adapter| {
+        let ((events, seen), (answer, _loaded)) = (unbounded(), channel());
+        let mut tell = teller(1, events, answer);
+        tell(Event::Frame { size: (8, 4), adapter });
+        drop(tell);
+        futures::executor::block_on(seen.collect::<Vec<_>>())
+    };
+    assert_eq!(heard(ours ^ 1), [CanvasEvent::OtherGpu]);
+    assert_eq!(heard(ours), [CanvasEvent::Ready, CanvasEvent::Resized { width: 8, height: 4 }]);
 }

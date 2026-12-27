@@ -955,6 +955,7 @@ overlay-dll-updated = อัปเดตโอเวอร์เลย์
 overlay-dll-note = แอนติไวรัสอาจถามถึงไฟล์นี้
 overlay-unavailable = โอเวอร์เลย์ในเกมใช้งานไม่ได้
 overlay-unavailable-body = ดูเหมือนโอเวอร์เลย์ในเกมจะใช้ไม่ได้กับเกมนี้บน Proton ให้ใช้แผงรีโมตแทน บนโทรศัพท์หรือในเบราว์เซอร์ของโอเวอร์เลย์ Steam (Shift+Tab)
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = ปิดโอเวอร์เลย์สำหรับเกมนี้
 overlay-unavailable-ok = OK
 overlay-hotkey = ปุ่มลัด

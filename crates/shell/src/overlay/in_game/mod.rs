@@ -7,6 +7,7 @@ mod tests;
 
 use std::{
     cell::{Cell, RefCell},
+    mem,
     rc::{Rc, Weak},
     time::{Duration, Instant},
 };
@@ -80,6 +81,8 @@ pub struct InGame {
     // When the canvas came, or `None` refused or ended: what `stalled` judges.
     landed: Option<Option<Instant>>,
     size: Option<(u32, u32)>,
+    // The game draws on another GPU: told once, as the HUD opens over it.
+    other_gpu: bool,
     reader: Option<Task<()>>,
     // The canvas's: a shot of an older canvas never touches the current one.
     veil: Option<Rc<Veil>>,
@@ -199,6 +202,7 @@ impl InGame {
             ready: false,
             landed: None,
             size: None,
+            other_gpu: false,
             reader,
             veil: None,
         };
@@ -233,6 +237,9 @@ impl InGame {
     fn remode(&mut self, cx: &mut Context<Self>) -> bool {
         let (was, now) = (self.mode, self.mode(cx));
         self.mode = now;
+        if was != now {
+            log::debug!("overlay: the mode is {now:?}");
+        }
         self.dll.update(cx, |dll, _| dll.want(now == OverlayMode::InGame));
         if (was == OverlayMode::Off) != (now == OverlayMode::Off) {
             cx.emit(InGameEvent::Off);
@@ -268,6 +275,11 @@ impl InGame {
         self.size.filter(|_| self.ready)
     }
 
+    /// Whether to tell that the overlay is over the game as it draws on another GPU: once for each canvas.
+    pub(super) fn take_other_gpu(&mut self) -> bool {
+        mem::take(&mut self.other_gpu)
+    }
+
     pub(super) fn dll(&self) -> &Entity<Dll> {
         &self.dll
     }
@@ -280,9 +292,9 @@ impl InGame {
     /// after the first one.
     pub(super) fn frames(&self, layer: u32, at: (i32, i32), first: impl FnOnce() + 'static) -> Option<Box<dyn FnMut(MirrorFrame)>> {
         let mirror = Mirrored::new(self.veil.as_ref()?, layer, at, first);
-        Some(Box::new(move |MirrorFrame { handle, width, height, adapter, ready }| {
+        Some(Box::new(move |MirrorFrame { handle, width, height, ready, .. }| {
             let ready = ready.map(|MirrorFence { handle, value }| Fence { handle, value });
-            mirror.last.set(Some(Texture { handle, width, height, adapter, ready }));
+            mirror.last.set(Some(Texture { handle, width, height, ready }));
             mirror.show();
         }))
     }
@@ -384,7 +396,7 @@ impl InGame {
     fn drop_canvas(&mut self, cx: &mut Context<Self>) {
         self.generation += 1;
         let had = self.layers.take().is_some();
-        (self.ready, self.landed, self.size, self.veil) = (false, None, None, None);
+        (self.ready, self.landed, self.size, self.veil, self.other_gpu) = (false, None, None, None, false);
         if had {
             cx.emit(InGameEvent::Gone);
         }
@@ -397,7 +409,7 @@ impl InGame {
             Err(failure) => {
                 self.landed = Some(None);
                 cx.emit(InGameEvent::Stalled);
-                return log::debug!("no in-game overlay: {:?}", failure.kind);
+                return log::warn!("no in-game overlay: {failure}");
             }
         };
         self.landed = Some(Some(Instant::now()));
@@ -406,6 +418,7 @@ impl InGame {
             in_game
                 .update(cx, |in_game, cx| {
                     if generation == in_game.generation && in_game.stalled() {
+                        log::warn!("in-game overlay: no frame of the game in {READY_WITHIN:?}");
                         cx.emit(InGameEvent::Stalled);
                     }
                 })
@@ -437,6 +450,11 @@ impl InGame {
             CanvasEvent::Resized { width, height } => {
                 log::debug!("in-game overlay: the canvas is {width}x{height}");
                 self.size = Some((width, height))
+            }
+            CanvasEvent::OtherGpu => {
+                self.canvas_ended(generation, cx);
+                self.other_gpu = true;
+                return;
             }
             CanvasEvent::Input { .. } => {}
         }
