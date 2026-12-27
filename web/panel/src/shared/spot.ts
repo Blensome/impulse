@@ -22,5 +22,6 @@ export function spot(name: string, query: string): [number, number] | null {
 }
 
 function fold(text: string): string {
-    return text.toLowerCase().replaceAll('ß', 'ss');
+    // A capital sigma can be final in the query but medial in the title.
+    return text.toLowerCase().replaceAll('ß', 'ss').replaceAll('ς', 'σ');
 }
