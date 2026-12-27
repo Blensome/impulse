@@ -26,5 +26,9 @@ export function useDraft<T>(view: () => T | undefined) {
     });
     onScopeDispose(() => window.clearTimeout(timer));
 
-    return { shown: computed(() => (draft.value ? draft.value.value : view())), show };
+    function release(): void {
+        if (draft.value?.held) show(draft.value.value);
+    }
+
+    return { shown: computed(() => (draft.value ? draft.value.value : view())), show, release };
 }
