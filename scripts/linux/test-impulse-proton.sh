@@ -1,0 +1,82 @@
+#!/bin/sh
+# Desktop starts, including failures before the Windows logger exists. No Steam or Wine required.
+set -eu
+
+launcher_shell=${1:-sh}
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export fixture="$tmp" HOME="$tmp/Player's home" PATH="$tmp/bin:/usr/bin:/bin"
+data="$HOME/.local/share/impulse"
+proton="$HOME/.local/share/Steam/steamapps/common/Proton 11.0"
+mkdir -p "$tmp/bin" "$proton" "$tmp/other drive" "$tmp/proc/123"
+ln -s "$tmp/other drive" "$data"
+touch "$data/Impulse.exe"
+unset IMPULSE_EXE IMPULSE_PROTON STEAM_COMPAT_DATA_PATH
+# Never look at real sessions, even on a developer's machine.
+sed 's| /proc/| "$fixture"/proc/|g' "$(dirname "$0")/impulse-proton" > "$tmp/launcher"
+cd "$tmp"
+cat > "$proton/proton" <<'STUB'
+#!/bin/sh
+set -eu
+[ "$2" != reg ] || exit 0
+[ "$PWD" = "$fixture/other drive" ] && [ "$2" = "$PWD/Impulse.exe" ] || exit 99
+printf '%s|%s|%s\n' "$1" "${3:-}" "${WINEDLLOVERRIDES:-}" >> "$HOME/calls"
+exit "$result"
+STUB
+cat > "$tmp/bin/notify-send" <<'STUB'
+#!/bin/sh
+echo "$*" >> "$HOME/notices"
+STUB
+chmod +x "$tmp/bin/notify-send" "$proton/proton"
+
+launch() {
+    status=0
+    timeout 15 "$launcher_shell" "$tmp/launcher" attach > "$tmp/out" 2> "$tmp/err" || status=$?
+}
+
+run() {
+    export result=$1
+    : > "$HOME/calls"
+    : > "$HOME/notices"
+    rm -f "$data/launcher.log"
+    launch
+    if [ "$status" != "$result" ] || [ "$(cat "$HOME/calls")" != "$2" ]; then
+        cat "$tmp/err" "$HOME/calls" >&2
+        echo "expected $2 to exit $result, got $status" >&2
+        exit 1
+    fi
+    [ ! -s "$tmp/out" ]
+    if [ "$result" = 0 ]; then
+        [ ! -f "$data/launcher.log" ]
+    else
+        for file in "$tmp/err" "$HOME/notices" "$data/launcher.log"; do
+            grep -Fq "status $result ($3)" "$file"
+        done
+    fi
+}
+
+unset WINEDLLOVERRIDES
+run 42 'run|--library|' library
+run 0 'run|--library|'
+(
+    flock 8
+    run 17 'runinprefix||' 'show library'
+) 8> "$data/library.lock"
+
+# A running Proton. Fail immediately, before the first check that the game is still there.
+printf '%s\0' python3 "$proton/proton" waitforexitandrun sample.exe > "$tmp/proc/123/cmdline"
+printf '%s\0' "STEAM_COMPAT_DATA_PATH=$tmp/compat" > "$tmp/proc/123/environ"
+echo '123 (python3) S 0' > "$tmp/proc/123/stat"
+run 53 'runinprefix||d3d11,dxgi=n,b' 'game session'
+grep -Fq "Steam runtime" "$data/launcher.log"
+export WINEDLLOVERRIDES='winemenubuilder.exe=d'
+run 0 'runinprefix||d3d11,dxgi=n,b;winemenubuilder.exe=d'
+
+# A disappearing process cannot supply a prefix. Never reuse one inherited from the desktop.
+: > "$tmp/proc/123/environ"
+: > "$HOME/calls"
+export STEAM_COMPAT_DATA_PATH="$tmp/unrelated"
+launch
+[ "$status" = 1 ] && [ ! -s "$HOME/calls" ] && [ ! -d "$tmp/unrelated" ] || exit 1
+grep -Fq "Proton prefix" "$tmp/err"
+echo "impulse-proton desktop starts passed"

@@ -5,6 +5,11 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 
 ## [Unreleased]
 
+### Linux
+
+- Impulse now opens beside games that use WineD3D. The library can start from a linked installation outside your home folder.
+- If Proton exits with an error, the app menu launcher reports the exit code and saves it in `~/.local/share/impulse/launcher.log`. Run the Linux install command again to update the launcher.
+
 ### Games
 
 - If a trainer works only when Impulse starts the game and the game is already running, a dialog asks you to close it first.

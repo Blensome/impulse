@@ -11,6 +11,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  linux-launcher:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test the desktop launcher
+        run: |
+          sh scripts/linux/test-impulse-proton.sh dash
+          POSIXLY_CORRECT=1 sh scripts/linux/test-impulse-proton.sh bash
+
   checks:
     runs-on: windows-latest
     permissions:
