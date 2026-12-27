@@ -72,7 +72,7 @@ impl Key {
         for vk in vks {
             match modifier(vk) {
                 Some(bit) => modifiers |= bit,
-                None if super::mouse::is_mouse(vk) || key.replace(vk).is_some() => return None,
+                None if vk == 0 || super::mouse::is_mouse(vk) || key.replace(vk).is_some() => return None,
                 None => {}
             }
         }
@@ -136,6 +136,7 @@ mod tests {
         assert_eq!(CTRL_SHIFT_O.vks().collect::<Vec<_>>(), [0xA2, 0xA0, b'O']);
         assert_eq!(Key::from_vks([0x5B, 0x24]), Some(Key { modifiers: WIN, vk: 0x24 }));
         assert_eq!(Key::from_vks([0x24]), None);
+        assert_eq!(Key::from_vks([0xA2, 0xA0, 0]), None, "a missing key cannot replace the default hotkey");
         assert_eq!(Key::from_vks([0xA2, 0x0A]), None);
         assert_eq!(Key::from_vks([0xA2, 0xA0]), None);
         assert_eq!(Key::from_vks([0xA2, b'O', b'P']), None);
