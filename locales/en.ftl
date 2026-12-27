@@ -207,7 +207,7 @@ library-add-game = Add a game
 library-resize = Resize the game list
 library-live = Live
 library-waiting = Waiting
-library-update = Update
+library-outdated = May not work
 library-no-trainer = No trainer
 library-engine-count = { $engine } { $count }
 library-menu = List options
@@ -386,8 +386,6 @@ cheats-no-match = No mods match the filter
 cheats-no-pinned = No pinned mods match
 cheats-no-active = No active mods match
 cheats-no-saved = No saved mods match
-cheats-updated = Game updated
-cheats-updated-body = This build is newer than the trainer supports. Mods may not work until the trainer is updated.
 cheats-retired = Retired trainer
 cheats-retired-body = It gets no more updates and may only work with older versions of the game.
 cheats-refused = { $count ->
@@ -540,10 +538,12 @@ trainer-mods = { $count ->
    *[other] { $count } mods
 }
 trainer-from = { $store } trainer
+trainer-from-tip = Made for the { $store } release. Builds differ between stores, so it may not fit yours.
 trainer-version = v{ $version }
 trainer-version-unknown = Version unknown
 trainer-not-installed = Not installed
-trainer-update-pending = Update pending
+trainer-outdated = Trainer may be outdated
+trainer-outdated-body = It does not match your game's build but may still work. Trainer updates come from { $provider }, and Impulse gets them by itself.
 trainer-sessions = { $count ->
     [one] { $count } session
    *[other] { $count } sessions

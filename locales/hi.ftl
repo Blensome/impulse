@@ -207,7 +207,7 @@ library-add-game = गेम जोड़ें
 library-resize = गेम सूची का आकार बदलें
 library-live = लाइव
 library-waiting = प्रतीक्षा में
-library-update = अपडेट
+library-outdated = शायद न चले
 library-no-trainer = कोई ट्रेनर नहीं
 library-engine-count = { $engine } { $count }
 library-menu = सूची विकल्प
@@ -386,8 +386,6 @@ cheats-no-match = फ़िल्टर से कोई मॉड मेल न
 cheats-no-pinned = कोई पिन किया हुआ मॉड मेल नहीं खाता
 cheats-no-active = कोई चालू मॉड मेल नहीं खाता
 cheats-no-saved = कोई सेव किया हुआ मॉड मेल नहीं खाता
-cheats-updated = गेम अपडेट हुआ
-cheats-updated-body = यह बिल्ड ट्रेनर के सपोर्ट वाले वर्शन से नया है। ट्रेनर अपडेट होने तक हो सकता है मॉड काम न करें।
 cheats-retired = अपडेट बंद ट्रेनर
 cheats-retired-body = इसे अब अपडेट नहीं मिलते और हो सकता है यह गेम के केवल पुराने वर्शन पर चले।
 cheats-refused = { $count ->
@@ -540,10 +538,12 @@ trainer-mods = { $count ->
    *[other] { $count } मॉड
 }
 trainer-from = { $store } ट्रेनर
+trainer-from-tip = { $store } रिलीज़ के लिए बना है। अलग-अलग स्टोर के बिल्ड अलग होते हैं, इसलिए हो सकता है यह आपके गेम पर न चले।
 trainer-version = v{ $version }
 trainer-version-unknown = वर्शन अज्ञात
 trainer-not-installed = इंस्टॉल नहीं है
-trainer-update-pending = अपडेट बाकी है
+trainer-outdated = ट्रेनर शायद पुराना है
+trainer-outdated-body = यह आपके गेम के बिल्ड से मेल नहीं खाता, फिर भी काम कर सकता है। ट्रेनर के अपडेट { $provider } से आते हैं और Impulse उन्हें अपने आप ले लेता है।
 trainer-sessions = { $count ->
     [one] { $count } सेशन
    *[other] { $count } सेशन

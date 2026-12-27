@@ -179,7 +179,7 @@ library-add-game 22b588ee5dcbd1d0
 library-resize 4a85d0c0d8bf783d
 library-live 0d23cb4340f75b5e
 library-waiting ba945bb8a7139484
-library-update da64660325b30344
+library-outdated 5464a632a7641655
 library-no-trainer ddad5c256b5c7ebb
 library-engine-count 46271a5389e87673
 library-menu 9bd6721d793a6bcf
@@ -336,8 +336,6 @@ cheats-no-match f42931fe9fc374aa
 cheats-no-pinned f2e733596e38d8ee
 cheats-no-active 06fd3d8eafee854e
 cheats-no-saved b49f9408473fc954
-cheats-updated ea5ccc67108b3f11
-cheats-updated-body 601ec61d0eb2d44e
 cheats-retired f4e27d118699eeec
 cheats-retired-body b372d267043061bf
 cheats-refused 2e3366fce4c40632
@@ -465,10 +463,12 @@ hotkeys-bind-hint-value ab21e0db2e8d7361
 trainer-none bcc88139f6a71914
 trainer-mods faafa5e7612a8b9c
 trainer-from 6e0e78d917ac4708
+trainer-from-tip 6518d164c2aafdc0
 trainer-version 05e851a6d89bb600
 trainer-version-unknown 42cd1cf10a436065
 trainer-not-installed 5c0ff86d1fa54a65
-trainer-update-pending bf5cf9a73acd0e99
+trainer-outdated 088e6a2a59645aad
+trainer-outdated-body 4d9c0627aeb46b44
 trainer-sessions 3acb0152064f866c
 trainer-played-min 91aad07379911634
 trainer-played-hours e5a3b03bccc056b1

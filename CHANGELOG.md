@@ -14,6 +14,7 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 ### Games
 
 - If a trainer works only when Impulse starts the game and the game is already running, a dialog asks you to close it first.
+- "Update pending" is now a "Trainer may be outdated" badge that explains itself when you point at it. It was about the trainer, not about your game or Impulse.
 
 ### Overlay
 

@@ -222,7 +222,7 @@ library-add-game = Добавить игру
 library-resize = Изменить ширину списка игр
 library-live = В игре
 library-waiting = Ожидание
-library-update = Обновление
+library-outdated = Может не работать
 library-no-trainer = Нет трейнера
 library-engine-count = { $engine } { $count }
 library-menu = Параметры списка
@@ -415,8 +415,6 @@ cheats-no-match = Моды не найдены
 cheats-no-pinned = Нет подходящих закреплённых модов
 cheats-no-active = Нет подходящих активных модов
 cheats-no-saved = Нет подходящих сохранённых модов
-cheats-updated = Игра обновлена
-cheats-updated-body = Трейнер пока не поддерживает эту версию игры. Некоторые моды могут не работать до обновления трейнера.
 cheats-retired = Трейнер снят с поддержки
 cheats-retired-body = Он больше не обновляется и может работать только со старыми версиями игры.
 cheats-refused = { $count ->
@@ -592,10 +590,12 @@ trainer-mods = { $count ->
    *[other] { $count } мода
 }
 trainer-from = Трейнер { $store }
+trainer-from-tip = Сделан для версии из { $store }. Версии в разных магазинах отличаются, поэтому он может не подойти.
 trainer-version = v{ $version }
 trainer-version-unknown = Версия неизвестна
 trainer-not-installed = Не установлена
-trainer-update-pending = Нужно обновление
+trainer-outdated = Трейнер мог устареть
+trainer-outdated-body = Он не совпадает с версией вашей игры, но может работать. Обновления трейнеров выпускает { $provider }, а Impulse загружает их сам.
 trainer-sessions = { $count ->
     [one] { $count } сессия
     [few] { $count } сессии

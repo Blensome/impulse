@@ -207,7 +207,7 @@ library-add-game = Oyun ekle
 library-resize = Oyun listesini yeniden boyutlandır
 library-live = Aktif
 library-waiting = Bekliyor
-library-update = Güncelleme
+library-outdated = Çalışmayabilir
 library-no-trainer = Trainer yok
 library-engine-count = { $engine } { $count }
 library-menu = Liste seçenekleri
@@ -386,8 +386,6 @@ cheats-no-match = Eşleşen hile yok
 cheats-no-pinned = Eşleşen sabitlenmiş hile yok
 cheats-no-active = Eşleşen açık hile yok
 cheats-no-saved = Eşleşen kayıtlı hile yok
-cheats-updated = Oyun güncellendi
-cheats-updated-body = Oyunun sürümü trainerın desteklediği sürümden daha yeni. Trainer güncellenene kadar bazı hileler çalışmayabilir.
 cheats-retired = Güncellenmeyen trainer
 cheats-retired-body = Artık güncellenmiyor ve yalnızca oyunun eski sürümlerinde çalışabilir.
 cheats-refused = { $count ->
@@ -540,10 +538,12 @@ trainer-mods = { $count ->
    *[other] { $count } hile
 }
 trainer-from = { $store } trainer
+trainer-from-tip = { $store } sürümü için yapıldı. Sürümler mağazalar arasında farklıdır, bu yüzden seninkine uymayabilir.
 trainer-version = v{ $version }
 trainer-version-unknown = Sürüm bilinmiyor
 trainer-not-installed = Kurulu değil
-trainer-update-pending = Güncelleme bekliyor
+trainer-outdated = Trainer eski olabilir
+trainer-outdated-body = Oyununun sürümüyle eşleşmiyor ama yine de çalışabilir. Trainer güncellemelerini { $provider } yayınlar, Impulse da bunları kendisi alır.
 trainer-sessions = { $count ->
     [one] { $count } oturum
    *[other] { $count } oturum
