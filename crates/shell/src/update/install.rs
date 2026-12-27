@@ -32,7 +32,7 @@ pub(super) struct Plan {
 impl Updates {
     /// Why the update waits for the quit: a restart would cut a running trainer off, and under Wine leave an Impulse
     /// that `impulse-proton` did not start, so does not follow.
-    pub fn held(&self, cx: &App) -> Option<Key> {
+    fn held(&self, cx: &App) -> Option<Key> {
         match client::wine() {
             true => Some(key::UPDATE_AT_QUIT),
             false if !self.runs.read(cx).is_active() => None,
@@ -44,6 +44,11 @@ impl Updates {
     /// The fetched release installs only from a press, after Windows asked the user: a quit asks nothing.
     pub fn asks_permission(&self) -> bool {
         self.staged.as_ref().is_some_and(|staged| staged.kept.is_some())
+    }
+
+    /// What the user is to know before a restart: why it waits, or that Windows will ask them.
+    pub fn caution(&self, cx: &App) -> Option<Key> {
+        self.held(cx).or(self.asks_permission().then_some(key::UPDATE_ASK_PERMISSION))
     }
 
     pub fn can_restart(&self, cx: &App) -> bool {

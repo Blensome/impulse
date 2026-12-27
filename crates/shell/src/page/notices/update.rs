@@ -152,7 +152,7 @@ impl Render for UpdateNotice {
             }
         };
         let trouble = match status {
-            Status::Ready(_) => updates.held(cx).or(updates.asks_permission().then_some(key::UPDATE_ASK_PERMISSION)),
+            Status::Ready(_) => updates.caution(cx),
             Status::InstallFailed(_) => Some(key::UPDATE_INSTALL_FAILED),
             _ => None,
         }

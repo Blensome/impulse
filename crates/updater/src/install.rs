@@ -51,13 +51,17 @@ pub(crate) fn get(url: &str, sha256: &str, most: u64) -> Result<Vec<u8>> {
 /// Downloads the release to `<exe>.new`, unzipped when the release is a zip. A body that is not the digest's is never
 /// written, nor opened as a zip.
 pub fn download(release: &Release, exe: &Path) -> Result<()> {
-    let body = get(&release.url, &release.sha256, MAX_SIZE)?;
-    let bytes = if release.zip { unzip(&body)? } else { body };
+    stage(get(&release.url, &release.sha256, MAX_SIZE)?, release.zip, exe)
+}
+
+/// Writes a verified release's executable to `<exe>.new`, for `swap`.
+pub(crate) fn stage(body: Vec<u8>, zip: bool, exe: &Path) -> Result<()> {
+    let bytes = if zip { unzip(&body)? } else { body };
     disk::replace(&beside(exe, ".new"), &bytes)
 }
 
 /// The bytes of the archive's `Impulse.exe`, and nothing else of it.
-pub(crate) fn unzip(archive: &[u8]) -> Result<Vec<u8>> {
+fn unzip(archive: &[u8]) -> Result<Vec<u8>> {
     let mut zip = ZipArchive::new(Cursor::new(archive)).context("the download is not a zip")?;
     // A header may lie about the size: the read is bounded.
     let entry = zip.by_name(ENTRY).context("the zip has no Impulse.exe")?;

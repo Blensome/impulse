@@ -21,7 +21,7 @@ use windows_sys::{
     Win32::{
         Foundation::{ERROR_CANCELLED, WAIT_OBJECT_0},
         Storage::FileSystem::{DELETE, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, MOVEFILE_DELAY_UNTIL_REBOOT, MoveFileExW},
-        System::Threading::{GetExitCodeProcess, WaitForSingleObject},
+        System::Threading::{GetExitCodeProcess, INFINITE, WaitForSingleObject},
         UI::{
             Shell::{SEE_MASK_FLAG_NO_UI, SEE_MASK_NOASYNC, SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW},
             WindowsAndMessaging::SW_SHOWNORMAL,
@@ -32,19 +32,19 @@ use windows_sys::{
 
 use crate::{
     feed::{ASSET, ASSET_ZIP, Release},
-    install::{MAX_SIZE, beside, get, swap, unzip, verify},
+    install::{MAX_SIZE, beside, get, stage, swap, verify},
 };
 
 /// The elevated Impulse's flag, followed by the kept release and its digest.
 const INSTALL: &str = "--install";
-/// The elevated one checks, unpacks and renames: seconds.
-const PATIENCE_MS: u32 = 120_000;
 
-/// Whether only an administrator may replace or remove `exe`, which may run.
+/// Whether only an administrator may change `exe`, which may run, or its folder: a file moved there keeps the rights it
+/// had, so each is asked.
 pub fn protected(exe: &Path) -> bool {
     let shared = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
-    let opened = OpenOptions::new().access_mode(DELETE).share_mode(shared).open(exe);
-    opened.is_err_and(|e| e.kind() == ErrorKind::PermissionDenied)
+    let file = OpenOptions::new().access_mode(DELETE).share_mode(shared).open(exe).err();
+    let folder = disk::stage(exe.parent().unwrap_or(Path::new(""))).err().and_then(|e| e.downcast::<io::Error>().ok());
+    [file, folder].into_iter().flatten().any(|e| e.kind() == ErrorKind::PermissionDenied)
 }
 
 /// Downloads the release into `dir` as it comes, for `install`. One there already is not fetched again.
@@ -64,10 +64,10 @@ pub fn install(exe: &Path, kept: &Path, sha256: &str) -> Result<bool> {
     let mut code = 0;
     // SAFETY: a live process handle, owned by `process`.
     let ended = unsafe {
-        WaitForSingleObject(process.as_raw_handle(), PATIENCE_MS) == WAIT_OBJECT_0
+        WaitForSingleObject(process.as_raw_handle(), INFINITE) == WAIT_OBJECT_0
             && GetExitCodeProcess(process.as_raw_handle(), &mut code) != 0
     };
-    ensure!(ended, "the elevated install did not end");
+    ensure!(ended, "the elevated install is lost: {}", io::Error::last_os_error());
     ensure!(code == 0, "the elevated install failed (exit {code})");
     let _ = fs::remove_file(kept);
     Ok(true)
@@ -93,8 +93,7 @@ pub fn installing(mut args: impl Iterator<Item = OsString>) -> Option<i32> {
 fn put(exe: &Path, kept: &Path, sha256: &str) -> Result<()> {
     let body = disk::bounded_file(kept, MAX_SIZE).context("read the release")?;
     verify(&body, sha256)?;
-    let bytes = if kept.extension() == Some(OsStr::new("zip")) { unzip(&body)? } else { body };
-    disk::replace(&beside(exe, ".new"), &bytes)?;
+    stage(body, kept.extension() == Some(OsStr::new("zip")), exe)?;
     swap(exe)
 }
 
@@ -138,9 +137,8 @@ mod tests {
     use crate::install::tests::zipped;
 
     #[test]
-    fn only_a_system_folder_is_protected() {
+    fn a_file_or_a_folder_of_the_systems_is_protected() {
         assert!(!protected(&env::current_exe().unwrap()));
-        assert!(!protected(Path::new(r"C:\nowhere\Impulse.exe")));
         assert!(protected(&PathBuf::from(env::var_os("SystemRoot").unwrap()).join(r"System32\ping.exe")));
     }
 

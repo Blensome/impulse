@@ -42,8 +42,7 @@ fn ask(updates: Entity<Updates>, version: &str, window: &mut Window, cx: &mut Ap
     let title = tf(cx, key::UPDATE_ASK_TITLE, &[("version", Arg::Str(version))]);
     let asked = dialog(title.clone(), move |handle, _, cx| {
         let state = updates.read(cx);
-        let plain = if state.asks_permission() { key::UPDATE_ASK_PERMISSION } else { key::UPDATE_ASK };
-        let (words, can_restart) = (t(cx, state.held(cx).unwrap_or(plain)), state.can_restart(cx));
+        let (words, can_restart) = (t(cx, state.caution(cx).unwrap_or(key::UPDATE_ASK)), state.can_restart(cx));
         let (later, updates) = (handle.clone(), updates.clone());
         let buttons = [
             button("update-later", t(cx, key::UPDATE_LATER), Variant::Outline, Role::Neutral, Size::Md, cx)
