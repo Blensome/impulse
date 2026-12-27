@@ -12,6 +12,7 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 ### Overlay
 
 - A panel of the overlay flies into its button when you close it, and back out when you open it.
+- On a laptop where the game and Impulse run on different GPUs, the overlay opens over the game again and tells you why. (#138)
 
 ## [0.16.0] - 2026-12-26
 

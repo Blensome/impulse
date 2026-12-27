@@ -1072,6 +1072,7 @@ overlay-dll-updated = Nowa wersja nakładki
 overlay-dll-note = Antywirus może o to zapytać
 overlay-unavailable = Nakładka w grze niedostępna
 overlay-unavailable-body = Wygląda na to, że nakładka w grze nie działa dla tej gry pod Proton. Użyj zamiast tego panelu zdalnego: na telefonie albo w przeglądarce nakładki Steam (Shift+Tab).
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = Wyłącz nakładkę dla tej gry
 overlay-unavailable-ok = OK
 overlay-hotkey = Skrót

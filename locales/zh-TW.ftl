@@ -941,6 +941,7 @@ overlay-dll-updated = 已更新重疊介面
 overlay-dll-note = 防毒軟體可能會跳出詢問
 overlay-unavailable = 無法使用遊戲內嵌重疊介面
 overlay-unavailable-body = 此遊戲在 Proton 下似乎無法使用遊戲內嵌重疊介面。請改用遠端面板：可在手機上開啟，或透過 Steam 重疊介面內的瀏覽器（Shift+Tab）使用。
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = 停用此遊戲的重疊介面
 overlay-unavailable-ok = 確定
 overlay-hotkey = 快捷鍵

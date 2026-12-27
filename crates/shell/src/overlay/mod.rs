@@ -308,6 +308,14 @@ impl Layer {
     /// `set` with the window's look: over a game it is transparent and frameless.
     fn turn(&mut self, mode: Mode, window: &mut Window, cx: &mut Context<Self>) {
         let over = matches!(mode, Mode::Over { .. });
+        log::debug!(
+            "overlay: {}",
+            match mode {
+                Mode::Over { inside: true, .. } => "opens inside the game",
+                Mode::Over { .. } => "opens over the game",
+                Mode::Window { .. } => "closes",
+            }
+        );
         self.set(mode, cx);
         see_through(over, window, cx);
         // Set, not toggled: a blind toggle inverts a window that is already there.

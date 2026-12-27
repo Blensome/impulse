@@ -1055,6 +1055,7 @@ overlay-dll-updated = Оверлей оновлено
 overlay-dll-note = Антивірус може попередити
 overlay-unavailable = Оверлей у грі недоступний
 overlay-unavailable-body = Схоже, оверлей у грі для цієї гри під Proton недоступний. Натомість скористайтеся пультом: на телефоні або в браузері оверлея Steam (Shift+Tab).
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = Вимкнути оверлей для цієї гри
 overlay-unavailable-ok = OK
 overlay-hotkey = Клавіша

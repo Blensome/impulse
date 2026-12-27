@@ -11,9 +11,14 @@ mod toasts;
 mod track;
 mod view;
 
+use std::time::Duration;
+
 use client::{bindings::Global, storage::Paths};
 use gpui_kit::{App, Context, Entity, EventEmitter, FocusHandle, KeyBinding, Window, actions, prelude::*};
-use tweak_ui::widgets::Dialogs;
+use tweak_ui::{
+    Role,
+    widgets::{Dialogs, toast},
+};
 
 use gear::Gear;
 use mods::Mods;
@@ -35,7 +40,7 @@ use crate::{
     run::{Ask, AskClosed, RunEvent, Runs},
     settings::Settings,
     trainer::Trainers,
-    ui::redraw_on,
+    ui::{key, redraw_on, say, text::t},
 };
 
 actions!(hud, [LeaveOverlay, FindMod]);
@@ -43,6 +48,7 @@ actions!(hud, [LeaveOverlay, FindMod]);
 const CONTEXT: &str = "hud";
 // A zoom hotkey's step, in map levels: the span is seven, so a dozen presses cross it.
 const ZOOM_STEP: f64 = 0.5;
+const NOTE_SHOWS: Duration = Duration::from_secs(15);
 
 pub fn bind_keys(cx: &mut App) {
     cx.bind_keys([KeyBinding::new("escape", LeaveOverlay, Some(CONTEXT)), KeyBinding::new("ctrl-f", FindMod, Some(CONTEXT))]);
@@ -269,6 +275,10 @@ impl Hud {
         // An open map keeps the focus: its Escape closes its own things first, then leaves.
         if !self.maps.read(cx).is_open(cx) {
             self.take_focus(window, cx);
+        }
+        if self.in_game.update(cx, |in_game, _| in_game.take_other_gpu()) {
+            let note = toast(t(cx, key::OVERLAY_UNAVAILABLE)).description(t(cx, key::OVERLAY_OTHER_GPU));
+            say(note.role(Role::Warning).timeout(NOTE_SHOWS), window, cx);
         }
         // Last: the question takes the focus from the above.
         if self.layer.read(cx).exclusive() {

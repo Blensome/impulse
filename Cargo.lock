@@ -6017,6 +6017,7 @@ dependencies = [
  "futures",
  "log",
  "model",
+ "overlay-gpu",
  "overlay-sdk",
  "parking_lot",
  "pe",

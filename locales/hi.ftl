@@ -997,6 +997,7 @@ overlay-dll-updated = ओवरले अपडेट हुआ
 overlay-dll-note = एंटीवायरस पूछ सकता है
 overlay-unavailable = इन-गेम ओवरले उपलब्ध नहीं है
 overlay-unavailable-body = लगता है Proton के तहत इस गेम के लिए इन-गेम ओवरले उपलब्ध नहीं है। इसके बजाय रिमोट पैनल इस्तेमाल करें: अपने फ़ोन पर, या Steam ओवरले के ब्राउज़र (Shift+Tab) में।
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = इस गेम के लिए ओवरले बंद करें
 overlay-unavailable-ok = ठीक है
 overlay-hotkey = हॉटकी

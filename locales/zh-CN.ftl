@@ -941,6 +941,7 @@ overlay-dll-updated = 悬浮窗已更新
 overlay-dll-note = 杀毒软件可能会提示
 overlay-unavailable = 游戏内悬浮窗不可用
 overlay-unavailable-body = 此游戏在 Proton 下似乎无法使用游戏内悬浮窗。请改用手机面板：在手机上打开，或在 Steam 悬浮窗的浏览器（Shift+Tab）中打开。
+# overlay-other-gpu = Impulse and the game run on different GPUs. To use In-game, choose the game's GPU for Impulse in Windows graphics settings.
 overlay-unavailable-off = 为此游戏禁用悬浮窗
 overlay-unavailable-ok = 好
 overlay-hotkey = 快捷键

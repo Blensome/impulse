@@ -185,7 +185,9 @@ impl Glance {
                         atlas.unbind();
                     }
                 }
-                InGameEvent::Canvas(CanvasEvent::Ready | CanvasEvent::Resized { .. }) | InGameEvent::Off | InGameEvent::Stalled => {}
+                InGameEvent::Canvas(CanvasEvent::Ready | CanvasEvent::Resized { .. } | CanvasEvent::OtherGpu)
+                | InGameEvent::Off
+                | InGameEvent::Stalled => {}
                 InGameEvent::Canvas(CanvasEvent::Input { .. }) => return,
             }
             glance.wake();

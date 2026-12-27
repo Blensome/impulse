@@ -187,7 +187,7 @@ fn texture(width: u32, height: u32, colour: [u8; 4]) -> (Texture, ID3D11Texture2
         context.unwrap().Flush();
         let image = image.unwrap();
         let handle = image.cast::<IDXGIResource>().unwrap().GetSharedHandle().unwrap().0 as usize;
-        (Texture { handle, width, height, adapter: 0, ready: None }, image)
+        (Texture { handle, width, height, ready: None }, image)
     }
 }
 

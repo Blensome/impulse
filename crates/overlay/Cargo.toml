@@ -17,6 +17,7 @@ updater.workspace = true
 anyhow.workspace = true
 futures.workspace = true
 log.workspace = true
+overlay-gpu.workspace = true
 overlay-sdk.workspace = true
 serde = { workspace = true, features = ["derive"] }
 sha2.workspace = true
