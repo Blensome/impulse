@@ -288,7 +288,8 @@ attach() {
     slr=$(runtime "$proton") || exit 1
     launcher="${slr:+$(quote "$slr") --verb=run -- }$(quote "$proton/proton") runinprefix"
     # Prefer DXVK under runinprefix. WineD3D prefixes have only Wine's built-ins, so native-only fails before main.
-    export WINEDLLOVERRIDES="d3d11,dxgi=n,b${WINEDLLOVERRIDES:+;$WINEDLLOVERRIDES}"
+    # Last: Wine keeps the later of two entries for one DLL.
+    export WINEDLLOVERRIDES="${WINEDLLOVERRIDES:+$WINEDLLOVERRIDES;}d3d11,dxgi=n,b"
     appdata="$STEAM_COMPAT_DATA_PATH/pfx/drive_c/users/steamuser/AppData"
     [ -L "$appdata/Local/Impulse" ] || prepare || say "setting the prefix up failed, tried again at the next start"
     in_prefix "$impulse" "$@" &

@@ -80,8 +80,8 @@ printf '%s\0' "STEAM_COMPAT_DATA_PATH=$tmp/compat" > "$tmp/proc/123/environ"
 echo '123 (python3) S 0' > "$tmp/proc/123/stat"
 run 53 'runinprefix||d3d11,dxgi=n,b' 'game session'
 grep -Fq "Steam runtime" "$data/launcher.log"
-export WINEDLLOVERRIDES='winemenubuilder.exe=d'
-run 0 'runinprefix||d3d11,dxgi=n,b;winemenubuilder.exe=d'
+export WINEDLLOVERRIDES='winemenubuilder.exe=d;dxgi='
+run 0 'runinprefix||winemenubuilder.exe=d;dxgi=;d3d11,dxgi=n,b'
 
 # A disappearing process cannot supply a prefix. Never reuse one inherited from the desktop.
 : > "$tmp/proc/123/environ"
