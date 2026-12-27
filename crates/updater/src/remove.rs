@@ -32,12 +32,6 @@ const REMOVE: &str = "--remove";
 const PATIENCE: Duration = Duration::from_secs(15);
 const PAUSE: Duration = Duration::from_millis(250);
 
-/// Whether this user may remove `exe`, which may run: not in a folder that takes an administrator.
-pub fn removable(exe: &Path) -> bool {
-    let shared = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
-    OpenOptions::new().access_mode(DELETE).share_mode(shared).open(exe).is_ok()
-}
-
 /// The copy, not started yet. Windows deletes it once the last handle to it closes, dropped here or at its own end.
 pub struct Remover {
     exe: PathBuf,
@@ -191,12 +185,6 @@ mod tests {
         let left: Vec<_> = fs::read_dir(temp.path()).unwrap().map(|entry| entry.unwrap().file_name()).collect();
         assert_eq!(left, ["theirs.txt"]);
         removal.erase().unwrap();
-    }
-
-    #[test]
-    fn a_running_executable_of_the_users_is_removable_and_a_system_one_is_not() {
-        assert!(removable(&env::current_exe().unwrap()));
-        assert!(!removable(&PathBuf::from(env::var_os("SystemRoot").unwrap()).join(r"System32\ping.exe")));
     }
 
     #[test]

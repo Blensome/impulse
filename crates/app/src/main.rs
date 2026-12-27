@@ -7,6 +7,7 @@ use std::{
     env,
     ffi::OsString,
     path::{Path, PathBuf},
+    process,
     sync::{Arc, OnceLock},
 };
 
@@ -46,6 +47,9 @@ fn launched() -> Option<Pending> {
 fn main() {
     if own_args().any(|arg| arg == host::QUIT) {
         return tray::quit();
+    }
+    if let Some(code) = updater::installing(own_args()) {
+        process::exit(code);
     }
     if let Some(removal) = updater::removal(own_args()) {
         return remove(removal);

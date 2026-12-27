@@ -11,6 +11,7 @@ close = Chiudi
 clear-filter = Cancella filtro
 cancel = Annulla
 done = Fatto
+# stop-first = Stop the trainer first.
 day = { $day } { $month ->
     [1] gen
     [2] feb
@@ -1405,7 +1406,6 @@ resources-terabytes = { $size } TB
 # uninstall-drive = Clear the copy in Google Drive
 # uninstall-drive-hint = Sync stops on your other PCs too. What they already have stays there.
 # uninstall-stays = Your games, their saves and Wand are not touched.
-# uninstall-busy = Stop the trainer first.
 # uninstall-step-copy = Getting ready...
 # uninstall-step-rule = Waiting for Windows...
 # uninstall-step-drive = Clearing Google Drive...
@@ -1465,6 +1465,7 @@ update-state-available = la versione { $version } è disponibile
 update-state-available-unreached = è disponibile la versione { $version }, ma non è stato possibile raggiungere l'elenco delle versioni
 update-state-downloading = download della { $version }...
 update-state-ready = la { $version } è pronta: riavvia Impulse per installarla
+# update-state-permission = { $version } is ready. Press Restart now, and Windows asks for your permission to install it.
 update-check-failed = impossibile raggiungere l'elenco delle versioni
 update-install-failed = non è stato possibile installare l'aggiornamento
 update-check = Controlla
@@ -1488,6 +1489,7 @@ update-chip-available = Aggiorna { $version }
 update-chip-downloading = Download...
 update-ask-title = Riavviare per aggiornare alla { $version }?
 update-ask = Altrimenti si installa quando chiudi Impulse.
+# update-ask-permission = Only an administrator can change the folder Impulse is in, so Windows asks for your permission. Move Impulse.exe to another folder, and updates install by themselves.
 update-changelog-hint = cosa è cambiato in ogni versione
 update-open = Apri
 

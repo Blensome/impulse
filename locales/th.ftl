@@ -11,6 +11,7 @@ close = ปิด
 clear-filter = ล้างตัวกรอง
 cancel = ยกเลิก
 done = เสร็จสิ้น
+# stop-first = Stop the trainer first.
 day = { $day } { $month ->
     [1] ม.ค.
     [2] ก.พ.
@@ -1328,7 +1329,6 @@ resources-terabytes = { $size } TB
 # uninstall-drive = Clear the copy in Google Drive
 # uninstall-drive-hint = Sync stops on your other PCs too. What they already have stays there.
 # uninstall-stays = Your games, their saves and Wand are not touched.
-# uninstall-busy = Stop the trainer first.
 # uninstall-step-copy = Getting ready...
 # uninstall-step-rule = Waiting for Windows...
 # uninstall-step-drive = Clearing Google Drive...
@@ -1388,6 +1388,7 @@ update-state-available = มีเวอร์ชัน { $version }
 update-state-available-unreached = มีเวอร์ชัน { $version } แล้ว แต่เชื่อมต่อฟีดรุ่นไม่ได้
 update-state-downloading = กำลังดาวน์โหลด { $version }...
 update-state-ready = { $version } พร้อมแล้ว: รีสตาร์ท Impulse เพื่อติดตั้ง
+# update-state-permission = { $version } is ready. Press Restart now, and Windows asks for your permission to install it.
 update-check-failed = เชื่อมต่อฟีดรุ่นไม่ได้
 update-install-failed = ติดตั้งอัปเดตไม่ได้
 update-check = ตรวจสอบตอนนี้
@@ -1411,6 +1412,7 @@ update-chip-available = อัปเดต { $version }
 update-chip-downloading = กำลังดาวน์โหลด...
 update-ask-title = รีสตาร์ทเพื่ออัปเดตเป็น { $version } ไหม?
 update-ask = ไม่เช่นนั้นอัปเดตจะติดตั้งเมื่อคุณออกจาก Impulse
+# update-ask-permission = Only an administrator can change the folder Impulse is in, so Windows asks for your permission. Move Impulse.exe to another folder, and updates install by themselves.
 update-changelog-hint = สิ่งที่เปลี่ยนในแต่ละรุ่น
 update-open = เปิด
 

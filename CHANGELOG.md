@@ -19,6 +19,7 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 ### App
 
 - Settings > Resources > Uninstall Impulse removes the app and everything it keeps on your PC. It can clear the copy in your Google Drive too.
+- Updates install when Impulse is in a folder like Program Files. Press Restart now, and Windows asks for your permission. (#137)
 
 ### Overlay
 

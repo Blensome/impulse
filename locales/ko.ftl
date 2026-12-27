@@ -11,6 +11,7 @@ close = 닫기
 clear-filter = 필터 지우기
 cancel = 취소
 done = 완료
+# stop-first = Stop the trainer first.
 day = { $year }년 { $month ->
     [1] 1월
     [2] 2월
@@ -1325,7 +1326,6 @@ resources-terabytes = { $size } TB
 # uninstall-drive = Clear the copy in Google Drive
 # uninstall-drive-hint = Sync stops on your other PCs too. What they already have stays there.
 # uninstall-stays = Your games, their saves and Wand are not touched.
-# uninstall-busy = Stop the trainer first.
 # uninstall-step-copy = Getting ready...
 # uninstall-step-rule = Waiting for Windows...
 # uninstall-step-drive = Clearing Google Drive...
@@ -1385,6 +1385,7 @@ update-state-available = 버전 { $version } 사용 가능
 update-state-available-unreached = 새 버전({ $version })을 사용할 수 있지만 릴리스 피드에 연결하지 못했습니다
 update-state-downloading = { $version } 다운로드 중...
 update-state-ready = { $version } 준비 완료: 설치하려면 Impulse를 다시 시작하세요
+# update-state-permission = { $version } is ready. Press Restart now, and Windows asks for your permission to install it.
 update-check-failed = 릴리스 피드에 연결하지 못했습니다
 update-install-failed = 업데이트를 설치하지 못했습니다
 update-check = 지금 확인
@@ -1408,6 +1409,7 @@ update-chip-available = 업데이트 { $version }
 update-chip-downloading = 다운로드 중...
 update-ask-title = { $version } 업데이트를 위해 다시 시작할까요?
 update-ask = 그렇지 않으면 Impulse를 종료할 때 업데이트가 설치됩니다.
+# update-ask-permission = Only an administrator can change the folder Impulse is in, so Windows asks for your permission. Move Impulse.exe to another folder, and updates install by themselves.
 update-changelog-hint = 각 릴리스의 변경 내역
 update-open = 열기
 

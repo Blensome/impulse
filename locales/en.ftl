@@ -11,6 +11,7 @@ close = Close
 clear-filter = Clear filter
 cancel = Cancel
 done = Done
+stop-first = Stop the trainer first.
 day ={ $day } { $month ->
     [1] Jan
     [2] Feb
@@ -1369,7 +1370,6 @@ uninstall-rule-hint = Windows asks for your permission.
 uninstall-drive = Clear the copy in Google Drive
 uninstall-drive-hint = Sync stops on your other PCs too. What they already have stays there.
 uninstall-stays = Your games, their saves and Wand are not touched.
-uninstall-busy = Stop the trainer first.
 uninstall-step-copy = Getting ready...
 uninstall-step-rule = Waiting for Windows...
 uninstall-step-drive = Clearing Google Drive...
@@ -1429,6 +1429,7 @@ update-state-available = version { $version } is available
 update-state-available-unreached = version { $version } is available, but the release feed could not be reached
 update-state-downloading = downloading { $version }...
 update-state-ready = { $version } is ready: restart Impulse to install it
+update-state-permission = { $version } is ready. Press Restart now, and Windows asks for your permission to install it.
 update-check-failed = could not reach the release feed
 update-install-failed = the update could not be installed
 update-check = Check now
@@ -1452,6 +1453,7 @@ update-chip-available = Update { $version }
 update-chip-downloading = Downloading...
 update-ask-title = Restart to update to { $version }?
 update-ask = Otherwise it installs when you quit Impulse.
+update-ask-permission = Only an administrator can change the folder Impulse is in, so Windows asks for your permission. Move Impulse.exe to another folder, and updates install by themselves.
 update-changelog-hint = what changed in every release
 update-open = Open
 

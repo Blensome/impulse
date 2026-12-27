@@ -11,6 +11,7 @@ close = Kapat
 clear-filter = Filtreyi temizle
 cancel = İptal
 done = Bitti
+# stop-first = Stop the trainer first.
 day ={ $day } { $month ->
     [1] Oca
     [2] Şub
@@ -1369,7 +1370,6 @@ resources-terabytes = { $size } TB
 # uninstall-drive = Clear the copy in Google Drive
 # uninstall-drive-hint = Sync stops on your other PCs too. What they already have stays there.
 # uninstall-stays = Your games, their saves and Wand are not touched.
-# uninstall-busy = Stop the trainer first.
 # uninstall-step-copy = Getting ready...
 # uninstall-step-rule = Waiting for Windows...
 # uninstall-step-drive = Clearing Google Drive...
@@ -1429,6 +1429,7 @@ update-state-available = { $version } sürümü hazır
 update-state-available-unreached = { $version } sürümü hazır, ancak sürüm listesine ulaşılamadı
 update-state-downloading = { $version } indiriliyor...
 update-state-ready = { $version } hazır: kurmak için Impulse'u yeniden başlat
+# update-state-permission = { $version } is ready. Press Restart now, and Windows asks for your permission to install it.
 update-check-failed = sürüm listesine ulaşılamadı
 update-install-failed = güncelleme kurulamadı
 update-check = Şimdi denetle
@@ -1452,6 +1453,7 @@ update-chip-available = Güncelle { $version }
 update-chip-downloading = İndiriliyor...
 update-ask-title = { $version } sürümüne güncellemek için yeniden başlatılsın mı?
 update-ask = Aksi halde güncelleme Impulse'tan çıkınca kurulur.
+# update-ask-permission = Only an administrator can change the folder Impulse is in, so Windows asks for your permission. Move Impulse.exe to another folder, and updates install by themselves.
 update-changelog-hint = her sürümde neyin değiştiği
 update-open = Aç
 

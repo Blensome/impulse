@@ -11,6 +11,7 @@ close = Tutup
 clear-filter = Hapus filter
 cancel = Batal
 done = Selesai
+# stop-first = Stop the trainer first.
 day = { $day } { $month ->
     [1] Jan
     [2] Feb
@@ -1325,7 +1326,6 @@ resources-terabytes = { $size } TB
 # uninstall-drive = Clear the copy in Google Drive
 # uninstall-drive-hint = Sync stops on your other PCs too. What they already have stays there.
 # uninstall-stays = Your games, their saves and Wand are not touched.
-# uninstall-busy = Stop the trainer first.
 # uninstall-step-copy = Getting ready...
 # uninstall-step-rule = Waiting for Windows...
 # uninstall-step-drive = Clearing Google Drive...
@@ -1385,6 +1385,7 @@ update-state-available = versi { $version } tersedia
 update-state-available-unreached = versi { $version } tersedia, tetapi umpan rilis tidak dapat dijangkau
 update-state-downloading = mengunduh { $version }...
 update-state-ready = { $version } siap: mulai ulang Impulse untuk menginstalnya
+# update-state-permission = { $version } is ready. Press Restart now, and Windows asks for your permission to install it.
 update-check-failed = tidak dapat menjangkau umpan rilis
 update-install-failed = pembaruan gagal diinstal
 update-check = Periksa sekarang
@@ -1408,6 +1409,7 @@ update-chip-available = Perbarui { $version }
 update-chip-downloading = Mengunduh...
 update-ask-title = Mulai ulang untuk memperbarui ke { $version }?
 update-ask = Jika tidak, pembaruan diinstal saat Anda keluar dari Impulse.
+# update-ask-permission = Only an administrator can change the folder Impulse is in, so Windows asks for your permission. Move Impulse.exe to another folder, and updates install by themselves.
 update-changelog-hint = perubahan pada setiap rilis
 update-open = Buka
 

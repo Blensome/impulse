@@ -143,7 +143,6 @@ pub const UNINSTALL_RULE_HINT: Key = Key("uninstall-rule-hint");
 pub const UNINSTALL_DRIVE: Key = Key("uninstall-drive");
 pub const UNINSTALL_DRIVE_HINT: Key = Key("uninstall-drive-hint");
 pub const UNINSTALL_STAYS: Key = Key("uninstall-stays");
-pub const UNINSTALL_BUSY: Key = Key("uninstall-busy");
 pub const UNINSTALL_STEP_COPY: Key = Key("uninstall-step-copy");
 pub const UNINSTALL_STEP_RULE: Key = Key("uninstall-step-rule");
 pub const UNINSTALL_STEP_DRIVE: Key = Key("uninstall-step-drive");

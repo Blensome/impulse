@@ -122,7 +122,7 @@ impl Uninstall {
         else {
             return Ok(());
         };
-        if !updater::removable(&exe) {
+        if updater::protected(&exe) {
             return Err(key::UNINSTALL_DENIED);
         }
         let program = exe.clone();
@@ -160,7 +160,7 @@ impl Uninstall {
     fn leave(&mut self, remover: Remover, cx: &mut Context<Self>) -> Result<(), Key> {
         // A phone may have started a trainer meanwhile.
         if self.runs.read(cx).is_active() {
-            return Err(key::UNINSTALL_BUSY);
+            return Err(key::STOP_FIRST);
         }
         remover.start(&t(cx, key::UNINSTALL_IN_USE)).map_err(|e| {
             log::warn!("uninstall: {e:#}");
@@ -200,7 +200,7 @@ impl Render for Uninstall {
         });
         let busy = self.runs.read(cx).is_active();
         // What a trainer holds back is said by itself, not twice.
-        let failed = self.failed.filter(|_| !busy).or(busy.then_some(key::UNINSTALL_BUSY));
+        let failed = self.failed.filter(|_| !busy).or(busy.then_some(key::STOP_FIRST));
         let failed = failed.map(|why| callout(Role::Danger, t(cx, why)).glyph(Icon::Warn.path()));
         let words = |words| styled(gpui_kit::div(), Text::Body, tk).text_color(tk.color.text_2).child(t(cx, words));
         form(cx)
