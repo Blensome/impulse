@@ -1503,6 +1503,7 @@ wand-folder-unset = Wand'ın trainer dosyaları eksik
 wand-folder-real = Kurulu Wand
 wand-folder-ours = Impulse'un kendi kopyası
 wand-part-files = Trainer dosyaları
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = Wand'ı kendi sitesinden kur ve orada giriş yap (önerilen)
 wand-part-files-about = Wand'ın trainerları çalıştıran dosyaları, yaklaşık 70 MB
 wand-part-files-real = Kendini güncelleyen kurulu Wand'dan okunur

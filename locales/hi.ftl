@@ -1504,6 +1504,7 @@ wand-folder-unset = Wand की ट्रेनर फ़ाइलें गा�
 wand-folder-real = इंस्टॉल किया गया Wand
 wand-folder-ours = Impulse की अपनी कॉपी
 wand-part-files = ट्रेनर फ़ाइलें
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = Wand को इसकी साइट से इंस्टॉल करें और वहीं साइन इन करें (अनुशंसित)
 wand-part-files-about = Wand की वे फ़ाइलें जो ट्रेनर चलाती हैं, लगभग 70 MB
 wand-part-files-real = इंस्टॉल किए गए Wand से पढ़ी जाती हैं, जो खुद अपडेट होता है

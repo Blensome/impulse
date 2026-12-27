@@ -1462,6 +1462,7 @@ wand-folder-unset = ไม่มีไฟล์เทรนเนอร์ขอ
 wand-folder-real = Wand ที่ติดตั้งไว้
 wand-folder-ours = สำเนาของ Impulse เอง
 wand-part-files = ไฟล์เทรนเนอร์
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = ติดตั้ง Wand จากเว็บไซต์และลงชื่อเข้าใช้ที่นั่น (แนะนำ)
 wand-part-files-about = ไฟล์ของ Wand สำหรับรันเทรนเนอร์ ประมาณ 70 MB
 wand-part-files-real = อ่านจาก Wand ที่ติดตั้งไว้ ซึ่งอัปเดตตัวเอง

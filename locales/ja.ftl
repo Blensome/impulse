@@ -1448,6 +1448,7 @@ wand-folder-unset = Wandのトレーナーファイルが見つかりません
 wand-folder-real = インストール済みのWand
 wand-folder-ours = Impulse自身のコピー
 wand-part-files = トレーナーファイル
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = 公式サイトからWandをインストールしてログインする（推奨）
 wand-part-files-about = トレーナーを実行するWandのファイル（約70 MB）
 wand-part-files-real = インストール済みのWandから読み込み（自動更新）

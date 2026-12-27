@@ -1562,6 +1562,7 @@ wand-folder-unset = відсутні файли трейнерів Wand
 wand-folder-real = Установлений Wand
 wand-folder-ours = Власна копія Impulse
 wand-part-files = Файли трейнерів
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = Установіть Wand із його сайту й увійдіть там (рекомендовано)
 wand-part-files-about = Файли Wand для запуску трейнерів, приблизно 70 МБ
 wand-part-files-real = Беруться зі встановленого Wand, який оновлюється сам

@@ -1459,6 +1459,7 @@ wand-folder-unset = file trainer Wand tidak ditemukan
 wand-folder-real = Wand terinstal
 wand-folder-ours = Salinan Impulse sendiri
 wand-part-files = File trainer
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = Instal Wand dari situsnya dan masuk di sana (disarankan)
 wand-part-files-about = File Wand untuk menjalankan trainer, sekitar 70 MB
 wand-part-files-real = Dibaca dari Wand terinstal, yang memperbarui diri sendiri

@@ -1448,6 +1448,7 @@ wand-folder-unset = 找不到 Wand 修改器檔案
 wand-folder-real = 已安裝的 Wand
 wand-folder-ours = Impulse 自用的複本
 wand-part-files = 修改器檔案
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = 從官網安裝 Wand 並在其中登入（建議）
 wand-part-files-about = 執行修改器所需的 Wand 檔案，約 70 MB
 wand-part-files-real = 從已安裝的 Wand 讀取，並會自行更新

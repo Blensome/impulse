@@ -1551,6 +1551,7 @@ wand-folder-unset = les fichiers de trainer de Wand sont manquants
 wand-folder-real = Wand installé
 wand-folder-ours = Copie propre à Impulse
 wand-part-files = Fichiers des trainers
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = Installez Wand depuis son site et connectez-vous-y (recommandé)
 wand-part-files-about = les fichiers de Wand qui lancent les trainers, environ 70 Mo
 wand-part-files-real = Lus depuis le Wand installé, qui se met à jour tout seul

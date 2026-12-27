@@ -1459,6 +1459,7 @@ wand-folder-unset = Wand 트레이너 파일이 없습니다
 wand-folder-real = 설치된 Wand
 wand-folder-ours = Impulse 전용 사본
 wand-part-files = 트레이너 파일
+# outdated, English now: Or install Wand from its site
 wand-part-files-site = 공식 사이트에서 Wand를 설치하고 그곳에서 로그인하세요(권장)
 wand-part-files-about = 트레이너를 실행하는 Wand 파일, 약 70 MB
 wand-part-files-real = 설치된 Wand에서 읽어 오며 자체 업데이트됨
