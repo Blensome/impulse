@@ -35,7 +35,7 @@ const ENTRY: &str = "Impulse.exe";
 const MAX_SIZE: u64 = 256 << 20;
 
 /// `exe`'s sibling named like it plus `suffix`.
-fn beside(exe: &Path, suffix: &str) -> PathBuf {
+pub(crate) fn beside(exe: &Path, suffix: &str) -> PathBuf {
     let mut name: OsString = exe.file_name().unwrap_or_default().to_owned();
     name.push(suffix);
     exe.with_file_name(name)

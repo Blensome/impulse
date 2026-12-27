@@ -1394,6 +1394,27 @@ resources-kilobytes = { $size } KB
 resources-megabytes = { $size } MB
 resources-gigabytes = { $size } GB
 resources-terabytes = { $size } TB
+# uninstall-title = Uninstall Impulse
+# uninstall-hint = the app and everything it keeps on this PC
+# uninstall = Uninstall
+# uninstall-body = Impulse closes and removes itself with everything it keeps on this PC. You can't undo this.
+# uninstall-data = Your maps, hotkeys, settings, sign-ins and downloads
+# uninstall-app = The app
+# uninstall-rule = Remove the firewall rule of the remote panel
+# uninstall-rule-hint = Windows asks for your permission.
+# uninstall-drive = Clear the copy in Google Drive
+# uninstall-drive-hint = Sync stops on your other PCs too. What they already have stays there.
+# uninstall-stays = Your games, their saves and Wand are not touched.
+# uninstall-busy = Stop the trainer first.
+# uninstall-step-copy = Getting ready...
+# uninstall-step-rule = Waiting for Windows...
+# uninstall-step-drive = Clearing Google Drive...
+# uninstall-denied = Windows does not let Impulse remove its own file. Start Impulse as administrator and try again.
+# uninstall-failed = Impulse could not start its removal. Nothing on this PC was removed.
+# uninstall-rule-declined = The firewall rule needs your permission. Try again, or untick it to leave it.
+# uninstall-rule-failed = The firewall rule could not be removed. Untick it to leave it.
+# uninstall-drive-failed = Google Drive was not cleared completely. Try again, or untick it to leave what is still there.
+# uninstall-in-use = Something still uses a file of Impulse. Close the games you played with it and press Retry. Cancel leaves the rest where it is.
 
 ## Log
 

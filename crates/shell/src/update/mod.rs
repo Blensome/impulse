@@ -252,6 +252,11 @@ impl Updates {
         }
     }
 
+    /// Impulse leaves this PC: the quit puts no other executable in its place.
+    pub fn stand_down(&mut self) {
+        *self.plan.borrow_mut() = Plan::default();
+    }
+
     /// CHECK NOW: asks whatever the auto-check says and opens the notes of a release on offer.
     pub fn check(&mut self, cx: &mut Context<Self>) {
         self.ask(true, cx);
