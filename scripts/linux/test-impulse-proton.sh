@@ -21,13 +21,18 @@ set -eu
 [ "$2" != reg ] || exit 0
 [ "$PWD" = "$fixture/other drive" ] && [ "$2" = "$PWD/Impulse.exe" ] || exit 99
 printf '%s|%s|%s\n' "$1" "${3:-}" "${WINEDLLOVERRIDES:-}" >> "$HOME/calls"
+[ -z "${launched:-}" ] || printf 'steam:1\n\n' > "$PWD/Local/Impulse/launch"
 exit "$result"
 STUB
 cat > "$tmp/bin/notify-send" <<'STUB'
 #!/bin/sh
 echo "$*" >> "$HOME/notices"
 STUB
-chmod +x "$tmp/bin/notify-send" "$proton/proton"
+cat > "$tmp/bin/xdg-open" <<'STUB'
+#!/bin/sh
+echo "$*" >> "$HOME/opened"
+STUB
+chmod +x "$tmp/bin/notify-send" "$tmp/bin/xdg-open" "$proton/proton"
 
 launch() {
     status=0
@@ -58,6 +63,12 @@ run() {
 unset WINEDLLOVERRIDES
 run 42 'run|--library|' library
 run 0 'run|--library|'
+# A game launched there starts even if Impulse ended badly after it.
+export result=42 launched=1
+launch
+unset launched
+for _ in 1 2 3 4 5; do [ -s "$HOME/opened" ] && break; sleep 1; done
+[ "$status" = 0 ] && grep -Fq 'rungameid/1' "$HOME/opened" || { cat "$tmp/err" >&2; exit 1; }
 (
     flock 8
     run 17 'runinprefix||' 'show library'

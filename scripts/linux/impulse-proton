@@ -228,9 +228,14 @@ library() (
         prepare >&2 9>&- || { say "setting the prefix up failed: open Impulse again"; exit 1; }
     }
     rm -f "$launch"
-    in_prefix "$impulse" --library >&2 9>&- || failed "$?" "library"
+    status=0
+    in_prefix "$impulse" --library >&2 9>&- || status=$?
     exec 9>&-
-    [ -f "$launch" ] || exit 0
+    # A game launched there starts even if Impulse ended badly after it.
+    if [ ! -f "$launch" ]; then
+        [ "$status" = 0 ] || failed "$status" "library"
+        exit 0
+    fi
     { read -r store; read -r id; } < "$launch"
     rm -f "$launch"
     app=${store#steam:}
