@@ -14,6 +14,12 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 ### Games
 
 - If a trainer works only when Impulse starts the game and the game is already running, a dialog asks you to close it first.
+- "Update pending" is now a "Trainer may be outdated" badge that explains itself when you point at it. It was about the trainer, not about your game or Impulse.
+
+### App
+
+- Settings > Resources > Uninstall Impulse removes the app and everything it keeps on your PC. It can clear the copy in your Google Drive too.
+- Updates install when Impulse is in a folder like Program Files. Press Restart now, and Windows asks for your permission. (#137)
 
 ### Overlay
 
