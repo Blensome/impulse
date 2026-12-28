@@ -11,6 +11,7 @@ The newest entry must match the version in `Cargo.toml`. A `-pre` build reads th
 - If Proton exits with an error, the app menu launcher reports the exit code and saves it in `~/.local/share/impulse/launcher.log`. Run the Linux install command again to update the launcher.
 - Impulse starts when Wine does not know your time zone, such as Vancouver's in 2026. The log is in UTC then.
 - The overlay stays open when you click in it while the game runs in a window. The click used to go to Impulse's own window, and the overlay closed. In openbox, the overlay's hotkey closes it over a fullscreen game too.
+- On KDE with X11, a second minimap no longer covers the corner of a fullscreen game.
 
 ### Games
 
